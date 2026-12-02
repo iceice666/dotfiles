@@ -12,6 +12,13 @@
           virtual_hid_keyboard = {
             keyboard_type_v2 = "ansi";
           };
+          # Grabbing the built-in keyboard also stalls trackpad scrolling after wake.
+          devices = [
+            {
+              identifiers.is_keyboard = true;
+              ignore = true;
+            }
+          ];
           complex_modifications = {
             rules = [
               {
