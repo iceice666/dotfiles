@@ -17,7 +17,7 @@ that area.
 | `common/home-base/agent-*` | agent-neutral global instructions (`~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md`) and skills (`~/.skills` → `~/.agents/skills`, `~/.claude/skills`) | — |
 | `common/home-base/claude*` | Claude Code binary, settings, statusline | — |
 | `common/home-alpine/` | root HM baseline for Alpine hosts | `common/home-alpine/README.md` |
-| `common/home-gui/` | GUI workstation baseline (ghostty, zed, vscodium, rime, themegen) | `rime/README.md`, `themegen/README.md` |
+| `common/home-gui/` | GUI workstation baseline (ghostty, med, vscodium, rime, themegen) | `rime/README.md`, `themegen/README.md` |
 | `themegen/` | `$HOME`-relative theme templates (`common/`, `m5pro/`, `framework/`) | `common/home-gui/themegen/README.md` |
 | `hosts/m5pro/` | macOS (nix-darwin) | `hosts/m5pro/README.md` |
 | `hosts/framework/` | NixOS laptop | `hosts/framework/README.md` |
@@ -91,7 +91,7 @@ wallpaper gets its own themegen render plus AGS CSS and `Themegen{,-dark}` GTK
 theme dirs at build time. The `framework-wallpaper` helper copies the chosen
 bundle to `~/.local/state/themegen/current`, which all themegen Home Manager
 links point at, then reloads apps (darkman appearance links, GTK name bounce,
-link nudges for Zed/Pi/Equibop dir watchers, kitty `SIGUSR1`, fish
+link nudges for med/Pi/Equibop dir watchers, kitty `SIGUSR1`, fish
 `themegen_generation` uvar, AGS restart, `awww img`). The darkman hook rotates to a
 random different wallpaper only when the mode actually changes (sunrise/sunset
 or a manual toggle); logins and `just switch` keep the current one.

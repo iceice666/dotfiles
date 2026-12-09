@@ -26,7 +26,7 @@ Copies (not store links) are deliberate: kitty only re-reads `*.auto.conf` when 
 | --- | --- |
 | niri | watches included `theme.kdl`; automatic |
 | starship, fuzzel | read config on every prompt/launch |
-| Zed, Equibop | watch their theme directory; the helper atomically re-creates each link to fire an event |
+| med, Equibop | watch their theme directory; the helper atomically re-creates each link to fire an event |
 | qt5ct/qt6ct | watch the config dir; darkman's `qt*ct.conf` relink triggers it |
 | kitty | `SIGUSR1` |
 | fish palette | `set -U themegen_generation …` re-sources the conf.d file in open shells |
@@ -38,7 +38,7 @@ The darkman hooks rotate on real mode changes only; `framework-wallpaper next` r
 
 ## File Map
 
-- `themegen/common/`: shared Ghostty, fish, starship, Zed, and VSCodium theme templates.
+- `themegen/common/`: shared Ghostty, fish, starship, med, and VSCodium theme templates.
   Ghostty palettes render to `.config/ghostty/themes/themegen-{dark,light}` in
   native Ghostty syntax, preserving the terminal, cursor, selection, and 16 ANSI
   colors, including the seed-tinted light background. The shared configuration
