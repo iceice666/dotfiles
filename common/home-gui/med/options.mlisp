@@ -1,0 +1,23 @@
+; The editor's options, and the hooks that change them as you go.
+
+(set-option 'scroll-off 5)
+(set-option 'color-column 80)
+(set-option 'cursor-line true)
+(set-option 'undo-file true)
+(set-option 'theme '("Themegen Light" "Themegen Dark"))
+(set-option 'indent-guides true)
+(set-option 'inlay-hints true)
+(set-option 'format-on-save true)
+(set-option 'sticky-scroll true)
+; The tab width is left to each language: 2 for most, 4 for Rust and Python.
+
+; Relative line numbers, but absolute ones while typing.
+(set-option 'relative-number true)
+(add-hook 'mode-changed
+  (fn (mode) (set-option 'relative-number (not (= mode 'insert)))))
+
+; Prose wraps.
+(add-hook 'buffer-entered
+  (fn (path)
+    (when (and path (regex-match "\\.(md|markdown|mdx|txt|typ|tex)$|COMMIT_EDITMSG$" path))
+      (set-buffer-option 'wrap true))))

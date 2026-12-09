@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "name": "dired",
+      "source": "med:dired",
+      "ref": "v0.2.10",
+      "sha": "94633e49231b7e25e2da6e12b1d7983a0bdcd636"
+    },
+    {
+      "name": "git",
+      "source": "med:git",
+      "ref": "v0.2.10",
+      "sha": "94633e49231b7e25e2da6e12b1d7983a0bdcd636"
+    },
+    {
+      "name": "images",
+      "source": "med:images",
+      "ref": "v0.2.10",
+      "sha": "94633e49231b7e25e2da6e12b1d7983a0bdcd636"
+    },
+    {
+      "name": "picker",
+      "source": "med:picker",
+      "ref": "v0.2.10",
+      "sha": "94633e49231b7e25e2da6e12b1d7983a0bdcd636"
+    },
+    {
+      "name": "plugins",
+      "source": "med:plugins",
+      "ref": "v0.2.10",
+      "sha": "94633e49231b7e25e2da6e12b1d7983a0bdcd636"
+    },
+    {
+      "name": "structural",
+      "source": "med:structural",
+      "ref": "v0.2.10",
+      "sha": "94633e49231b7e25e2da6e12b1d7983a0bdcd636"
+    },
+    {
+      "name": "which-key",
+      "source": "med:which-key",
+      "ref": "v0.2.10",
+      "sha": "94633e49231b7e25e2da6e12b1d7983a0bdcd636"
+    }
+  ]
+}

@@ -104,11 +104,10 @@ class Package:
 
 
 PACKAGES: list[Package] = [
-    Package("zed-bin", "zed-industries/zed", platforms={
-        "aarch64-darwin": "https://github.com/zed-industries/zed/releases/download/{tag}/Zed-aarch64.dmg",
-        "x86_64-darwin":  "https://github.com/zed-industries/zed/releases/download/{tag}/Zed-x86_64.dmg",
-        "x86_64-linux":   "https://github.com/zed-industries/zed/releases/download/{tag}/zed-linux-x86_64.tar.gz",
-        "aarch64-linux":  "https://github.com/zed-industries/zed/releases/download/{tag}/zed-linux-aarch64.tar.gz",
+    Package("med-bin", "iceice666/med", platforms={
+        "aarch64-darwin": "https://github.com/iceice666/med/releases/download/{tag}/med_{version}_aarch64.app.zip",
+        "x86_64-linux":   "https://github.com/iceice666/med/releases/download/{tag}/med_{version}_amd64.deb",
+        "aarch64-linux":  "https://github.com/iceice666/med/releases/download/{tag}/med_{version}_arm64.deb",
     }),
     Package("claude-code-bin", "anthropics/claude-code", platforms={
         "aarch64-darwin": "https://github.com/anthropics/claude-code/releases/download/{tag}/claude-darwin-arm64.tar.gz",

@@ -1,0 +1,62 @@
+; My med config. Each file is one part of it; the order matters where two
+; files bind the same key, since the later binding wins.
+;
+;   vim.mlisp         the vim keys
+;   options.mlisp     the editor's options
+;   keys.mlisp        the editor's keys beyond vim's, and the leader keys
+;   commands.mlisp    commands of my own, and their keys   (module user-commands)
+;   statusline.mlisp  the status bar                       (module statusline)
+;   titlebar.mlisp    the title bar                        (module titlebar)
+;   lsp.mlisp         the language servers
+;
+; A file that starts with `module` keeps its names to itself; with
+; :eval (in-module statusline) they can be looked at.
+
+(load "vim.mlisp")
+(load "options.mlisp")
+(load "keys.mlisp")
+(load "commands.mlisp")
+(load "statusline.mlisp")
+(load "titlebar.mlisp")
+(load "lsp.mlisp")
+
+; ---- plugins ------------------------------------------------------------
+; med's own examples, at the version of med that runs them. `use` never
+; goes to the network: after adding one, :plugin.install! fetches it and
+; writes plugins.lock, and :plugin.check lists what did not load and why.
+
+; Find a file, search the project, open a project; the title bar's
+; project list is the picker's.
+(use "med:picker")
+; Directories as text, as in Emacs's dired.
+(use "med:dired")
+; Pictures: <Space>i lists the project's pictures, and :e of a picture
+; opens it in a tab of its own (by open-with); t there opens it as text.
+(use "med:images")
+
+; These three are screens of their own, so each is loaded the first time
+; it is opened. Their keys are bound here, to the command that loads it:
+; once loaded, each binds the same keys to the same command.
+;
+; Find code by its shape, and replace it.
+(use "med:structural" :on-command "structural.open")
+(bind '(normal visual) "<Space>R" "structural.open")
+(bind 'app "cmd-shift-r" "structural.open")
+; The git screen.
+(use "med:git" :on-command "git.toggle")
+(bind 'normal "<Space>g" "git.toggle")
+(bind 'app "cmd-shift-g" "git.toggle")
+; The plugins: what is installed, updates, and a search of GitHub.
+(use "med:plugins" :on-command "plugins.open")
+(bind 'normal "<Space>P" "plugins.open")
+
+; The keys that can come next. Last, so that every key bound above is
+; there for `g?` to list.
+(use "med:which-key"
+  :config (fn ()
+            ; g ? in a listing shows all of its keys at once.
+            (which-key/which-key-help-key 'dired "g?")
+            ; Names for the groups of the language server's keys.
+            (which-key/which-key-name "<Space>l" "lsp")
+            (which-key/which-key-name "<Space>lc" "calls")
+            (which-key/which-key-name "<Space>lf" "find")))

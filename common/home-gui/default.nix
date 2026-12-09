@@ -6,6 +6,6 @@
     ./ghostty.nix
     ./packages-gui.nix
     ./packages-workstation.nix
-    ./zed.nix
+    ./med.nix
   ];
 }

@@ -2,7 +2,7 @@
 
 let
   browserDesktop = "helium.desktop";
-  editorDesktop = "dev.zed.Zed.desktop";
+  editorDesktop = "med.desktop";
 
   browserAssociations = {
     "text/html" = browserDesktop;

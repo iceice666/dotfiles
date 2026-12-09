@@ -1,0 +1,54 @@
+; The language servers. A server not found on the project's PATH is not
+; started, so these cost nothing where they are not installed. What a
+; server is told is read when it starts: after changing this,
+; :workspace.reload_init and then :workspace.reload_env.
+
+; Rust
+(lsp-server "rust-analyzer"
+  :settings '(:rust-analyzer
+               (:cargo (:allFeatures true :buildScripts (:enable true))
+                :check (:ignore ("unused_variables" "dead_code")
+                        :allTargets false
+                        :command "clippy")
+                :procMacro (:enable true))))
+
+; Python: basedpyright, which med tries first, or pyright.
+(let ((settings '(:python (:analysis (:autoSearchPaths true
+                                      :diagnosticMode "workspace"
+                                      :useLibraryCodeForTypes true)))))
+  (lsp-server "basedpyright-langserver" :settings settings)
+  (lsp-server "pyright-langserver" :settings settings))
+
+; TypeScript and JavaScript
+(lsp-server "typescript-language-server"
+  :init-options '(:preferences (:includeInlayParameterNameHints "all"
+                                :includeCompletionsForModuleExports true
+                                :quotePreference "auto")))
+
+; eslint reads nothing it is not given, so this is all of its settings.
+(lsp-server "eslint"
+  :command "vscode-eslint-language-server" :args '("--stdio")
+  :languages '("javascript" "typescript" "tsx")
+  :settings "{\"validate\": \"on\", \"packageManager\": \"npm\",
+              \"run\": \"onType\", \"quiet\": false,
+              \"useESLintClass\": false, \"experimental\": {}, \"nodePath\": \"\",
+              \"problems\": {\"shortenToSingleLine\": false},
+              \"rulesCustomizations\": [], \"onIgnoredFiles\": \"off\",
+              \"codeActionOnSave\": {\"enable\": false, \"mode\": \"all\"},
+              \"codeAction\": {\"disableRuleComment\": {\"enable\": true, \"location\": \"separateLine\"},
+                             \"showDocumentation\": {\"enable\": true}},
+              \"workingDirectory\": {\"mode\": \"auto\"}}")
+
+; tailwindcss-language-server where classes are written.
+(lsp-server "tailwindcss"
+  :command "tailwindcss-language-server" :args '("--stdio")
+  :languages '("html" "css" "javascript" "typescript" "tsx" "svelte" "astro")
+  :settings '(:tailwindCSS (:validate true
+                            :classAttributes ("class" "className" "class:list" "classList" "ngClass")
+                            :lint (:cssConflict "warning"
+                                   :invalidApply "error"
+                                   :invalidConfigPath "error"
+                                   :invalidScreen "error"
+                                   :invalidTailwindDirective "error"
+                                   :invalidVariant "error"
+                                   :recommendedVariantOrder "warning"))))

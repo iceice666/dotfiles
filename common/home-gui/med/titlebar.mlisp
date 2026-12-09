@@ -1,0 +1,76 @@
+; The title bar, as a layout of its own: what is being edited in the
+; middle, and the project's directory and its branch at the right.
+;
+;   (load "titlebar.mlisp")
+;
+; A panel at 'title is drawn in the window's title bar, which can still
+; be dragged to move the window and double-clicked to zoom it. On macOS
+; it starts after the window's buttons. Its `panel` has what the status
+; bar's has (docs/lisp.md, under "The bars"), `:title` among it: the
+; window's own title, "file — med".
+;
+; A click on the directory switches to another project, as the window's
+; own title bar does: the picker's list of them (picker.mlisp), or else a
+; directory to choose. A click on the branch lists the project's branches,
+; and a click on one checks it out; so does the command `titlebar.branches`.
+
+(module titlebar
+  :description "My title bar, and a list of branches to switch to")
+
+(defpanel 'titlebar :at 'title
+  (fn (panel)
+    (row :width 'full :height 'full :padding-right 12 :gap 12
+         :align 'center :size 14
+      (text (or (get panel :path) (get panel :scratch) "med")
+            :grow true :nowrap true :clip true
+            :color (if (get panel :modified) 'warning 'muted-foreground))
+      (row :padding-x 6 :rounded 4 :hover (list :bg 'list-hover)
+           :on-click "workspace.switch_project"
+        (text (get panel :directory) :color 'muted-foreground :nowrap true))
+      (when (get panel :branch)
+        (row :padding-x 6 :rounded 4 :hover (list :bg 'list-hover)
+             :on-click "titlebar.branches"
+          (text (str " " (get panel :branch)) :color 'success))))))
+
+; ---- the branches
+
+(def branches nil)   ; each (:name :current :upstream :subject ...)
+(def row-height 26)         ; how tall a row is
+(def rows-shown 12)        ; and how many are on show at once
+
+(defpanel 'titlebar-branches :at 'popup :width 420
+  (fn (panel)
+    (col :width 'full :size 12
+      (text "Switch branch" :color 'muted-foreground :padding-x 12 :padding-y 6
+            :border-bottom 1 :border-color 'border)
+      (rows branches
+            :height (* row-height (min rows-shown (length branches)))
+        (fn (branch)
+          (row :height row-height :width 'full :align 'center
+               :gap 12 :padding-x 12 :nowrap true
+               :hover (list :bg 'list-hover)
+               :on-click (fn () (checkout branch))
+            (text (str (if (get branch :current) "● " "  ") (get branch :name))
+                  :shrink false :mono true
+                  :color (when (get branch :current) 'success))
+            (text (or (get branch :subject) "")
+                  :grow true :clip true :color 'muted-foreground)))))))
+
+(defn checkout (branch)
+  (hide-panel 'titlebar-branches)
+  (unless (get branch :current)
+    (git 'checkout (get branch :name)
+      (fn (output problem)
+        (if problem
+            (message problem)
+            ; The branch in the bar, and the files on disk, have changed.
+            (run "workspace.sync"))))))
+
+(defcommand "titlebar.branches" "Switch to another branch of the project"
+  (fn ()
+    (git 'branches
+      (fn (branches problem)
+        (if problem
+            (message problem)
+            (do (set! branches branches)
+                (show-panel 'titlebar-branches)))))))

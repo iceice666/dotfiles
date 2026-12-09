@@ -25,7 +25,7 @@ Update every custom package under `pkgs/` and any nested local package flakes to
 
 ### GitHub release binaries (most packages)
 
-Packages: `blocky-bin`, `claude-code-bin`, `cliproxyapi-bin`, `default-browser`, `equibop-bin`, `helium-bin`, `utiluti`, `zed-bin`.
+Packages: `blocky-bin`, `claude-code-bin`, `cliproxyapi-bin`, `default-browser`, `equibop-bin`, `helium-bin`, `med-bin`, `utiluti`.
 
 Exception: `claude-code-bin` shares one `version` across all four platforms and lumo (`aarch64-linux`) runs it for the daily audit, so update every platform hash for it, not only Linux AMD64 and macOS ARM64. `scripts/update-pkgs claude-code-bin` does this.
 

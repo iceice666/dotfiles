@@ -82,10 +82,12 @@ let
             equibop-bin
             claude-code-bin
             playwright-cli
-            zed-bin
             rime-frost
             rime-octagram-zh-hant-essay-bgw
             ;
+        }
+        // nixpkgs.lib.optionalAttrs (nixpkgs.lib.meta.availableOn p.stdenv.hostPlatform p.med-bin) {
+          inherit (p) med-bin;
         }
         // nixpkgs.lib.optionalAttrs (!isLinux) {
           inherit (p)

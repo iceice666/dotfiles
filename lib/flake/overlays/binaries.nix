@@ -13,6 +13,7 @@ final: prev: {
   equibop-bin = final.callPackage (dotfiles + /pkgs/equibop-bin) { };
   framework-shell-state = final.callPackage (dotfiles + /pkgs/framework-shell-state) { };
   helium-bin = final.callPackage (dotfiles + /pkgs/helium-bin) { };
+  med-bin = final.callPackage (dotfiles + /pkgs/med-bin) { };
   playwright-cli = final.callPackage (dotfiles + /pkgs/playwright-cli) { };
   rime-frost = final.callPackage (dotfiles + /pkgs/rime-frost) { };
   rime-octagram-zh-hant-essay-bgw = final.callPackage (
@@ -20,5 +21,4 @@ final: prev: {
   ) { };
   themegen = final.callPackage (dotfiles + /pkgs/themegen) { };
   utiluti = final.callPackage (dotfiles + /pkgs/utiluti) { };
-  zed-bin = final.callPackage (dotfiles + /pkgs/zed-bin) { };
 }

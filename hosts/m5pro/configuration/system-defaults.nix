@@ -27,7 +27,9 @@ in
     showhidden = true;
     expose-group-apps = true;
     appswitcher-all-displays = false;
-    persistent-apps = [ "/Applications/Zed.app" ];
+    persistent-apps = [
+      "${config.users.users.${username}.home}/Applications/Home Manager Apps/med.app"
+    ];
   };
 
   # Finder

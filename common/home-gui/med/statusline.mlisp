@@ -1,0 +1,150 @@
+; The status bar:
+;
+;   NORMAL  src/main.rs  2  Recording... [q]  ...   main  LSP:...  Rust
+;
+; left: the mode, the file, the diagnostics, the macro being recorded;
+; right: the git branch, the language server, the language. The colors
+; are the theme's, by name, so they follow it. The command being typed
+; takes the bar's middle, and the last message sits there otherwise.
+
+(module statusline
+  :description "My status bar")
+
+(def bar-height 26)
+
+; ---- the mode: med's own, its name on its color ----------------------
+
+(defn mode-color (mode)
+  (cond
+    ((= mode 'insert) 'success)
+    ((= mode 'command) 'primary)
+    ((or (= mode 'visual) (= mode 'visual-line) (= mode 'visual-block)) 'warning)
+    (true 'info)))
+
+(defn mode-badge (panel)
+  (text (get panel :mode-label) :padding-x 8 :rounded 2
+        :bg (mode-color (get panel :mode)) :color 'background))
+
+; ---- the file -----------------------------------------------------------
+
+(defn file-name (panel)
+  (text (or (get panel :path) (get panel :scratch) "[No Name]")
+        :color 'blue :nowrap true :clip true))
+
+; ---- the diagnostics ----------------------------------------------------
+; Of the file in view: the errors if there are any, and else the
+; warnings, infos and hints. A layout can't ask for them, so the hooks
+; below count them when they change.
+
+(defn count-of (diags severity)
+  (length (filter (fn (d) (= (get d :severity) severity)) diags)))
+
+(def counts '(:error 0 :warning 0 :info 0 :hint 0))
+
+(defn count-diagnostics (_)
+  (let ((diags (diagnostics)))
+    (set! counts
+      (list :error (count-of diags 'error)
+            :warning (count-of diags 'warning)
+            :info (count-of diags 'info)
+            :hint (count-of diags 'hint)))))
+
+(add-hook 'diagnostics-changed count-diagnostics)
+(add-hook 'buffer-entered count-diagnostics)
+
+(defn diagnostic-counts ()
+  (let ((errors (get counts :error))
+        (warnings (get counts :warning))
+        (infos (get counts :info))
+        (hints (get counts :hint)))
+    (if (> errors 0)
+      (text (str " " errors) :color 'red)
+      (row :gap 8
+        (when (> warnings 0)
+          (text (str " " warnings) :color 'yellow))
+        (when (> infos 0)
+          (text (str " " infos) :color 'info))
+        (when (> hints 0)
+          (text (str " " hints) :color 'green))))))
+
+; ---- the macro being recorded -------------------------------------------
+
+(defn recording (register)
+  (when register
+    (row :gap 0
+      (text " Recording... " :color 'red :bold true)
+      (text "[" :color 'red :bold true)
+      (text register :color 'green :bold true)
+      (text "]" :color 'red :bold true))))
+
+; ---- the language server --------------------------------
+
+(defn server (lsp)
+  (when lsp
+    (text (str " LSP:" lsp) :color 'red-light
+          :nowrap true :clip true)))
+
+; ---- the language -------------------------------------------------------
+
+(def language-names
+  '("qf" "quickfix" "css" "CSS" "scss" "SCSS" "sass" "SASS" "yaml" "YAML"
+    "toml" "TOML" "json" "JSON" "typescript" "TS" "javascript" "JS"
+    "javascriptreact" "JSX" "typescriptreact" "TSX" "tsx" "TSX" "jsx" "JSX"
+    "sh" "Shell" "bash" "Shell" "md" "Markdown" "html" "HTML" "cs" "C#"
+    "cpp" "C++"))
+
+(def upper-letters
+  '("a" "A" "b" "B" "c" "C" "d" "D" "e" "E" "f" "F" "g" "G" "h" "H" "i" "I"
+    "j" "J" "k" "K" "l" "L" "m" "M" "n" "N" "o" "O" "p" "P" "q" "Q" "r" "R"
+    "s" "S" "t" "T" "u" "U" "v" "V" "w" "W" "x" "X" "y" "Y" "z" "Z"))
+
+; The first letter in upper case.
+(defn first-upper (s)
+  (let ((m (regex-match "^(.)(.*)$" s)))
+    (if m
+      (str (get upper-letters (nth 1 m) (nth 1 m)) (nth 2 m))
+      s)))
+
+(defn language-name (language)
+  (when language
+    (text (get language-names language (first-upper language))
+          :bold true :nowrap true)))
+
+; ---- the bar -----------------------------------------------------------
+
+; The command being typed, with its cursor where it is and what the
+; input method is composing there. `(caret)` shows nothing: it is where
+; the input method puts its window.
+(defn command-line (panel)
+  (row :grow true :nowrap true :clip true :align 'center
+    (text (get panel :cmdline-before))
+    (caret :height 14)
+    (when (get panel :cmdline-preedit)
+      (text (get panel :cmdline-preedit) :underline true))
+    (text (str "▏" (get panel :cmdline-after)))))
+
+; The middle: the command being typed, or the last thing said.
+(defn middle (panel)
+  (if (get panel :cmdline)
+    (command-line panel)
+    (text (or (get panel :message) (get panel :diagnostic) "")
+          :color 'muted-foreground :grow true :nowrap true :clip true)))
+
+(defpanel 'statusline :at 'status
+  (fn (panel)
+    (row :width 'full :height bar-height :padding-x 8 :gap 8
+         :align 'center :bg 'status-bar :border-top 1 :border-color 'border
+         :size 14 :mono true
+      (if (nil? (get panel :mode))
+        ; No file open.
+        (text (or (get panel :message) "med") :color 'muted-foreground :grow true)
+        (list
+          (mode-badge panel)
+          (file-name panel)
+          (diagnostic-counts)
+          (recording (get panel :recording))
+          (middle panel)
+          (when (get panel :pending)
+            (text (get panel :pending) :color 'yellow))
+          (server (get panel :lsp))
+          (language-name (get panel :language)))))))

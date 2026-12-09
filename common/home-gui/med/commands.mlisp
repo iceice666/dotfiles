@@ -1,0 +1,124 @@
+; Commands of my own, and the keys for them. Load it after vim.mlisp and
+; keys.mlisp: some of these keys are bound there too, and the later
+; binding wins.
+
+(module user-commands
+  :description "Commands of my own, and their keys")
+
+; ---- helpers ------------------------------------------------------------
+
+; The text of the cursor's line before and after it.
+(defn around-cursor ()
+  (let ((at (cursor))
+        (line (buffer-line (first at)))
+        (before (- (nth 1 at) 1)))
+    (list (nth 1 (regex-match (str "^(.{" before "})") line))
+          (nth 1 (regex-match (str "^.{" before "}(.*)$") line)))))
+
+; The run of characters matching `class` (a regex class, "\\S" or "\\w")
+; around the cursor: (text start-column end-column), columns from 1, or nil.
+(defn run-at-cursor (class)
+  (let ((parts (around-cursor))
+        (left (first (regex-match (str class "*$") (first parts))))
+        (right (first (regex-match (str "^" class "*") (nth 1 parts))))
+        (start (+ 1 (- (length (first parts)) (length left)))))
+    (when (> (+ (length left) (length right)) 0)
+      (list (str left right) start (+ start (length left) (length right))))))
+
+; ---- open what is under the cursor --------------------------------------
+
+; The URL under the cursor in the browser, or else a search for the word.
+(defcommand "user.open-under-cursor" "Open the URL under the cursor, or search the web for the word"
+  (fn ()
+    (let ((run (run-at-cursor "\\S")))
+      (if (not run)
+        (message "Nothing under the cursor")
+        (let ((word (first run))
+              (url (if (regex-match "^https?://" word)
+                     word
+                     (str "https://www.google.com/search?q="
+                          (regex-replace "[^A-Za-z0-9._~-]" word "+"))))
+              (opener (if (file-exists? "/usr/bin/open") "open" "xdg-open")))
+          (spawn opener (list url) nil
+            (fn (done problem) (when problem (message problem)))))))))
+(bind 'normal "<Space>X" "user.open-under-cursor")
+(bind 'insert "<C-x>" "user.open-under-cursor")
+
+; ---- remove carriage returns --------------------------------------------
+
+(defcommand "user.remove-cr" "Remove every carriage return from the file"
+  (fn ()
+    (let ((text (buffer-text)))
+      (if (not (regex-match "\\r" text))
+        (message "No \\r in the file")
+        (let ((last (line-count)))
+          (edit '(1 1) (list last (+ 1 (length (buffer-line last))))
+                ; Without the newline the last line ends with: it is past the range.
+                (regex-replace "\\n\\z" (regex-replace "\\r" text "") "")))))))
+(bind 'normal "<Space>ur" "user.remove-cr")
+
+; ---- the word under the cursor to its opposite --------------------------
+
+(def opposites
+  '(("true" "false") ("True" "False") ("TRUE" "FALSE") ("yes" "no") ("Yes" "No")
+    ("on" "off") ("On" "Off") ("1" "0") ("enable" "disable") ("enabled" "disabled")
+    ("and" "or") ("left" "right") ("up" "down") ("top" "bottom")))
+(defn opposite (word)
+  (reduce (fn (found pair)
+            (cond (found found)
+                  ((= word (first pair)) (nth 1 pair))
+                  ((= word (nth 1 pair)) (first pair))
+                  (true nil)))
+          nil opposites))
+(defcommand "user.toggle-word" "Turn the word under the cursor to its opposite: true and false, yes and no, 1 and 0..."
+  (fn ()
+    (let ((run (run-at-cursor "\\w"))
+          (other (and run (opposite (first run)))))
+      (if (not other)
+        (message "No opposite for what is under the cursor")
+        (let ((line (first (cursor))))
+          (edit (list line (nth 1 run)) (list line (nth 2 run)) other))))))
+(bind 'normal "<Space>~" "user.toggle-word")
+
+; ---- move the selected lines --------------------------------------------
+
+; <C-j> / <C-k> move the selected lines down / up, and keep them selected,
+; in one step to undo. In visual mode only: elsewhere <C-j> still goes down.
+(defn selected-lines ()
+  (let ((sel (selection)))
+    (when sel
+      (let ((start (first (get sel :start)))
+            (end (get sel :end))
+            ; A selection that ends at the start of a line has none of it.
+            (last (if (and (= (nth 1 end) 1) (> (first end) start))
+                    (- (first end) 1)
+                    (first end))))
+        (list start (min last (line-count)))))))
+; The lines from `from` to `to`, as one text.
+(defn lines-text (from to)
+  (let ((n to) (lines nil))
+    (while (>= n from)
+      (set! lines (cons (buffer-line n) lines))
+      (set! n (- n 1)))
+    (join lines "\n")))
+(defn move-lines (down)
+  (let ((lines (selected-lines))
+        (s (first lines))
+        (e (nth 1 lines)))
+    (cond ((not lines) nil)
+          ((and down (>= e (line-count))) nil)
+          ((and (not down) (<= s 1)) nil)
+          (down
+           (edit (list s 1) (list (+ e 1) (+ 1 (length (buffer-line (+ e 1)))))
+                 (str (buffer-line (+ e 1)) "\n" (lines-text s e)))
+           (feed-keys (str "<Esc>" (+ s 1) "GV" (+ e 1) "G")))
+          (true
+           (edit (list (- s 1) 1) (list e (+ 1 (length (buffer-line e))))
+                 (str (lines-text s e) "\n" (buffer-line (- s 1))))
+           (feed-keys (str "<Esc>" (- s 1) "GV" (- e 1) "G"))))))
+(defcommand "user.move-lines-down" "Move the selected lines down one, keeping them selected"
+  (fn () (move-lines true)))
+(defcommand "user.move-lines-up" "Move the selected lines up one, keeping them selected"
+  (fn () (move-lines false)))
+(bind 'visual "<C-j>" "user.move-lines-down")
+(bind 'visual "<C-k>" "user.move-lines-up")
