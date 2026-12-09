@@ -41,7 +41,8 @@ in
 stdenv.mkDerivation {
   inherit pname version src;
 
-  sourceRoot = ".";
+  # nixpkgs' dpkg unpack hook extracts the .deb into ./root.
+  sourceRoot = if stdenv.hostPlatform.isDarwin then "." else "root";
   dontConfigure = true;
   dontBuild = true;
 
