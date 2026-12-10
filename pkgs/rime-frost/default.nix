@@ -6,14 +6,14 @@
 
 let
   pname = "rime-frost";
-  version = "1.0.4";
+  version = "1.0.6";
 in
 stdenvNoCC.mkDerivation {
   inherit pname version;
 
   src = fetchurl {
     url = "https://github.com/gaboolic/rime-frost/archive/refs/tags/${version}.tar.gz";
-    hash = "sha256-804cf4Ep1T64wgE6UeKrBHG24XQGS14ly/q6+JSXLI4=";
+    hash = "sha256-lv7dW1oyKutIkbp7u9IgAzGwb0qkMceOy1mkL+FgCvs=";
   };
 
   dontConfigure = true;

@@ -6,7 +6,7 @@
 
 let
   pname = "blocky-bin";
-  version = "0.35.0";
+  version = "0.38.0";
 
   srcs = {
     "aarch64-darwin" = fetchurl {
@@ -20,7 +20,7 @@ let
     };
     "x86_64-linux" = fetchurl {
       url = "https://github.com/0xERR0R/blocky/releases/download/v${version}/blocky_v${version}_Linux_x86_64.tar.gz";
-      hash = "sha256-l65CV+Ty6n7k4GIvyhUgGeuSIk2BtBslSfBk5M71WE4=";
+      hash = "sha256-IoETA+Bt57auj0FE5wFs/NKiLiJIqlwDzCiPcC02lTY=";
     };
   };
 
