@@ -122,3 +122,36 @@
   (fn () (move-lines false)))
 (bind 'visual "<C-j>" "user.move-lines-down")
 (bind 'visual "<C-k>" "user.move-lines-up")
+
+; ---- Verilog schematic --------------------------------------------------
+
+; The module the cursor is in: the last `module` line at or above it.
+(defn module-at-cursor ()
+  (let ((n (first (cursor))) (found nil))
+    (while (and (>= n 1) (not found))
+      (let ((m (regex-match "^\\s*module\\s+([A-Za-z_][A-Za-z0-9_$]*)" (buffer-line n))))
+        (when m (set! found (nth 1 m))))
+      (set! n (- n 1)))
+    found))
+
+; The module drawn by yosys and netlistsvg (the verilog-schematic helper
+; from med.nix), in an image tab. It reads the file on disk.
+(defcommand "user.verilog-schematic" "Draw the Verilog module under the cursor as a schematic (yosys + netlistsvg)"
+  (fn ()
+    (let ((file (current-file)))
+      (cond ((not (and file (regex-match "\\.s?v$" file)))
+             (message "Not a Verilog file"))
+            ((modified?) (message "Save the file first"))
+            (true
+             (let ((top (module-at-cursor)))
+               (message (str "Drawing " (or top "the first module") "..."))
+               (spawn "verilog-schematic" (if top (list file top) (list file))
+                      (path-parent file)
+                      (fn (done problem)
+                        (cond (problem (message problem))
+                              ((not (= (get done :status) 0))
+                               (message (str "verilog-schematic: "
+                                             (or (last (lines (trim (get done :err))))
+                                                 "failed"))))
+                              (true (open-file (trim (get done :out)))))))))))))
+(bind 'normal "<Space>v" "user.verilog-schematic")
