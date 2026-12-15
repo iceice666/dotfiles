@@ -2,46 +2,52 @@
   "version": 1,
   "plugins": [
     {
+      "name": "auto-save",
+      "source": "med:auto-save",
+      "ref": "v0.2.13",
+      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
+    },
+    {
       "name": "dired",
       "source": "med:dired",
-      "ref": "v0.2.12",
-      "sha": "7c665ef7e55cc9a595c7969f4876c604576a963c"
+      "ref": "v0.2.13",
+      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
     },
     {
       "name": "git",
       "source": "med:git",
-      "ref": "v0.2.12",
-      "sha": "7c665ef7e55cc9a595c7969f4876c604576a963c"
+      "ref": "v0.2.13",
+      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
     },
     {
       "name": "images",
       "source": "med:images",
-      "ref": "v0.2.12",
-      "sha": "7c665ef7e55cc9a595c7969f4876c604576a963c"
+      "ref": "v0.2.13",
+      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
     },
     {
       "name": "picker",
       "source": "med:picker",
-      "ref": "v0.2.12",
-      "sha": "7c665ef7e55cc9a595c7969f4876c604576a963c"
+      "ref": "v0.2.13",
+      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
     },
     {
       "name": "plugins",
       "source": "med:plugins",
-      "ref": "v0.2.12",
-      "sha": "7c665ef7e55cc9a595c7969f4876c604576a963c"
+      "ref": "v0.2.13",
+      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
     },
     {
       "name": "structural",
       "source": "med:structural",
-      "ref": "v0.2.12",
-      "sha": "7c665ef7e55cc9a595c7969f4876c604576a963c"
+      "ref": "v0.2.13",
+      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
     },
     {
       "name": "which-key",
       "source": "med:which-key",
-      "ref": "v0.2.12",
-      "sha": "7c665ef7e55cc9a595c7969f4876c604576a963c"
+      "ref": "v0.2.13",
+      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
     }
   ]
 }

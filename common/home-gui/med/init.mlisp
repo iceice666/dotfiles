@@ -42,13 +42,21 @@
 (use "med:structural" :on-command "structural.open")
 (bind '(normal visual) "<Space>R" "structural.open")
 (bind 'app "cmd-shift-r" "structural.open")
-; The git screen.
-(use "med:git" :on-command "git.toggle")
+; The git tab: the repository as text, read with vim's keys. Its g? is
+; set once it is loaded, so that every key of its own is there to list.
+(use "med:git"
+  :on-command "git.toggle"
+  :config (fn () (which-key/which-key-help-key 'git "g?")))
 (bind 'normal "<Space>g" "git.toggle")
 (bind 'app "cmd-shift-g" "git.toggle")
 ; The plugins: what is installed, updates, and a search of GitHub.
 (use "med:plugins" :on-command "plugins.open")
 (bind 'normal "<Space>P" "plugins.open")
+
+; Save the files with changes on leaving the window, as the text is, not
+; formatted. :auto-save.toggle turns it off and on. Unsaved changes are
+; kept for a crash either way (med's recovery).
+(use "med:auto-save")
 
 ; The keys that can come next. Last, so that every key bound above is
 ; there for `g?` to list.
@@ -58,5 +66,5 @@
             (which-key/which-key-help-key 'dired "g?")
             ; Names for the groups of the language server's keys.
             (which-key/which-key-name "<Space>l" "lsp")
-            (which-key/which-key-name "<Space>lc" "calls")
+            (which-key/which-key-name "<Space>lc" "calls & types")
             (which-key/which-key-name "<Space>lf" "find")))

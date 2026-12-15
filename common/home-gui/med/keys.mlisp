@@ -12,6 +12,9 @@
 ; (bind '(normal visual) "gr" "editor.references")
 ; (bind '(normal visual) "gh" "editor.hover")
 ; (bind '(normal visual) "K" "editor.hover")
+; Where the text under the cursor leads, as the server sees it: a file
+; named there, an address.
+(bind 'normal "gx" "editor.open_link")
 (bind '(normal visual) "]d" "editor.next_diagnostic")
 (bind '(normal visual) "[d" "editor.prev_diagnostic")
 ; (bind 'insert "<C-n>" "editor.complete")
@@ -25,14 +28,30 @@
 (bind 'normal "<Space>lK" "editor.hover")
 (bind 'normal "<Space>lfr" "editor.references")
 (bind 'normal "<Space>lfd" "editor.goto_definition")
-(bind-keys 'normal "<Space>lr" ":rename<Space>")
+; The name it has is put on the command line, to be changed there.
+(bind 'normal "<Space>lr" "editor.rename")
 (bind '(normal visual) "<Space>la" "editor.code_action")
+; The fix the server prefers, or the only one, made at once; otherwise listed.
+(bind '(normal visual) "<Space>l." "editor.quick_fix")
 (bind 'normal "<Space>ly" "editor.goto_type_definition")
 (bind 'normal "<Space>li" "editor.goto_implementation")
 (bind 'normal "<Space>ls" "editor.document_symbols")
 (bind 'normal "<Space>lci" "editor.incoming_calls")
 (bind 'normal "<Space>lco" "editor.outgoing_calls")
+; What the type under the cursor is made from, up, and what is made from it.
+(bind 'normal "<Space>lcu" "editor.supertypes")
+(bind 'normal "<Space>lcd" "editor.subtypes")
 (bind 'normal "<Space>ll" "editor.code_lens")
+; What one server alone is asked. rust-analyzer: the macro under the cursor
+; expanded, the module's `mod`, what can be run here, the docs.rs page, and
+; code of one shape made into another by a rule after `:ssr` (`:ssr!` on a
+; selection). clangd: the header of a source file, or its source file.
+(bind 'normal "<Space>lm" "editor.expand_macro")
+(bind 'normal "<Space>lp" "editor.parent_module")
+(bind 'normal "<Space>lR" "editor.runnables")
+(bind 'normal "<Space>lo" "editor.open_docs")
+(bind '(normal visual) "<Space>lS" "editor.ssr")
+(bind 'normal "<Space>lh" "editor.switch_source_header")
 
 ; The lines changed from HEAD, as the gutter marks them.
 (bind '(normal visual) "]h" "editor.next_hunk")
@@ -92,14 +111,15 @@
 
 ; Leader keys. `space` alone still moves right, after a pause.
 ; (bind '(normal visual) "<Space>a" "editor.code_action")
-(bind 'normal "<Space>=" "editor.format")
+; The file, or the lines selected.
+(bind '(normal visual) "<Space>=" "editor.format")
 (bind 'normal "<Space>w" "workspace.save")
 (bind 'normal "<Space>q" "workspace.close_tab")
 ; A Markdown file rendered, in a pane to the right; again, to it and back.
 (bind 'normal "<Space>m" "workspace.markdown_preview")
 (bind 'normal "<Space>t" "workspace.terminal")
-; The new name is typed on the command line.
-; (bind-keys 'normal "<Space>r" ":rename<Space>")
+; The name it has is put on the command line, to be changed there.
+; (bind 'normal "<Space>r" "editor.rename")
 ; Quit, whatever is unsaved.
 (bind-keys 'normal "<Space>Q" ":qa!<CR>")
 
