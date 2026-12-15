@@ -15,22 +15,22 @@
 
 let
   pname = "med-bin";
-  version = "0.2.12";
+  version = "0.2.13";
 
   srcs = {
     "aarch64-darwin" = fetchurl {
       url = "https://github.com/iceice666/med/releases/download/v${version}/med_${version}_aarch64.app.zip";
-      hash = "sha256-huwXT1pDpsceFW/lfUuf517rD1X60qa9grENJKryY6g=";
+      hash = "sha256-ls3YGpD8alUXJYLM+uCBLP8TWOCD3HzB2hZHyH36mZs=";
     };
 
     "x86_64-linux" = fetchurl {
       url = "https://github.com/iceice666/med/releases/download/v${version}/med_${version}_amd64.deb";
-      hash = "sha256-rPPIbQwvUeklBExhexxaOkY2gUqGA6fKS47giAg0gy4=";
+      hash = "sha256-R/s9x0lmpytk6NHzfPbmtF5/05J8nTn5PUYMINKv9yU=";
     };
 
     "aarch64-linux" = fetchurl {
       url = "https://github.com/iceice666/med/releases/download/v${version}/med_${version}_arm64.deb";
-      hash = "sha256-NTLaQ+1rPe4r/Vwj3w21jLL78MVJzFPZtpzT/Ouds8A=";
+      hash = "sha256-9q84YUrt7NlXJgXHPfPbgz+YqUfC+RWRuvBhJCCv8Do=";
     };
   };
 
