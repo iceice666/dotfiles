@@ -19,6 +19,12 @@
   (lsp-server "basedpyright-langserver" :settings settings)
   (lsp-server "pyright-langserver" :settings settings))
 
+; Verilog: slang-server. med's own choice is verible-verilog-ls, which
+; nixpkgs cannot build on macOS; where both are found, both serve the file.
+(lsp-server "slang-server"
+  :command "slang-server"
+  :languages '("verilog" "systemverilog"))
+
 ; TypeScript and JavaScript
 (lsp-server "typescript-language-server"
   :init-options '(:preferences (:includeInlayParameterNameHints "all"
