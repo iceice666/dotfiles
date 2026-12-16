@@ -9,6 +9,8 @@
 (set-option 'inlay-hints true)
 (set-option 'format-on-save true)
 (set-option 'sticky-scroll true)
+; Spaces as a faint ·, tabs as →, and full-width or no-break spaces marked.
+(set-option 'whitespace true)
 ; The tab width is left to each language: 2 for most, 4 for Rust and Python.
 
 ; Relative line numbers, but absolute ones while typing.
