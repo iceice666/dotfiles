@@ -44,11 +44,19 @@
 (bind 'app "cmd-shift-r" "structural.open")
 ; The git tab: the repository as text, read with vim's keys. Its g? is
 ; set once it is loaded, so that every key of its own is there to list.
+; In a file: <Space>b blames it, and <Space>h p/s/r shows, stages or puts
+; back the change from HEAD at the cursor. A click on a gutter mark shows
+; it too, once the plugin is loaded.
 (use "med:git"
-  :on-command "git.toggle"
+  :on-command '("git.toggle" "git.blame"
+                "git.hunk_preview" "git.hunk_stage" "git.hunk_revert")
   :config (fn () (which-key/which-key-help-key 'git "g?")))
 (bind 'normal "<Space>g" "git.toggle")
 (bind 'app "cmd-shift-g" "git.toggle")
+(bind 'normal "<Space>b" "git.blame")
+(bind 'normal "<Space>hp" "git.hunk_preview")
+(bind 'normal "<Space>hs" "git.hunk_stage")
+(bind 'normal "<Space>hr" "git.hunk_revert")
 ; The plugins: what is installed, updates, and a search of GitHub.
 (use "med:plugins" :on-command "plugins.open")
 (bind 'normal "<Space>P" "plugins.open")
@@ -65,6 +73,7 @@
             ; g ? in a listing shows all of its keys at once.
             (which-key/which-key-help-key 'dired "g?")
             ; Names for the groups of the language server's keys.
+            (which-key/which-key-name "<Space>h" "git hunk")
             (which-key/which-key-name "<Space>l" "lsp")
             (which-key/which-key-name "<Space>lc" "calls & types")
             (which-key/which-key-name "<Space>lf" "find")))
