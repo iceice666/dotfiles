@@ -57,6 +57,24 @@ def sri_hash(url: str) -> str:
     return "sha256-" + base64.b64encode(digest).decode()
 
 
+def sri_fetchzip_hash(url: str, strip_root: bool) -> str:
+    """Return the fetchzip output hash for url, using the flake's nixpkgs."""
+    expr = (
+        f"(builtins.getFlake {json.dumps(str(REPO_ROOT))})"
+        ".inputs.nixpkgs.legacyPackages.${builtins.currentSystem}.fetchzip "
+        f"{{ url = {json.dumps(url)}; hash = \"\"; "
+        f"stripRoot = {'true' if strip_root else 'false'}; }}"
+    )
+    result = subprocess.run(
+        ["nix", "build", "--impure", "--no-link", "--expr", expr],
+        capture_output=True, text=True,
+    )
+    match = re.search(r"got:\s+(sha256-\S+)", result.stderr)
+    if not match:
+        raise RuntimeError(f"could not compute fetchzip hash for {url}:\n{result.stderr}")
+    return match.group(1)
+
+
 # ── Nix file helpers ─────────────────────────────────────────────────────────────
 
 def _expand(s: str, vars: dict) -> str:
@@ -97,6 +115,8 @@ class Package:
     tag_prefix: str = "v"
     # platform (or "all") → Python url template using {tag} and {version}
     platforms: dict = field(default_factory=dict)
+    # platform → fetchzip stripRoot, for sources hashed after unpacking
+    fetchzip: dict = field(default_factory=dict)
 
     @property
     def nix_file(self) -> Path:
@@ -120,7 +140,7 @@ PACKAGES: list[Package] = [
         "x86_64-darwin":  "https://github.com/Equicord/Equibop/releases/download/{tag}/Equibop-{version}-universal-mac.zip",
         "x86_64-linux":   "https://github.com/Equicord/Equibop/releases/download/{tag}/equibop-{version}.tar.gz",
         "aarch64-linux":  "https://github.com/Equicord/Equibop/releases/download/{tag}/equibop-{version}-arm64.tar.gz",
-    }),
+    }, fetchzip={"aarch64-darwin": False, "x86_64-darwin": False}),
     Package("blocky-bin", "0xERR0R/blocky", platforms={
         "aarch64-linux": "https://github.com/0xERR0R/blocky/releases/download/{tag}/blocky_{tag}_Linux_arm64.tar.gz",
         "x86_64-linux": "https://github.com/0xERR0R/blocky/releases/download/{tag}/blocky_{tag}_Linux_x86_64.tar.gz",
@@ -164,13 +184,19 @@ def process(pkg: Package, dry_run: bool) -> dict:
         old_url_to_hash[_expand(url_tmpl, vars)] = hash_val
 
     # Compute new hashes for each unique new URL in parallel
-    unique_new_urls = list({
-        tmpl.format(tag=new_tag, version=new_version)
-        for tmpl in pkg.platforms.values()
-    })
+    unique_new_urls = {
+        tmpl.format(tag=new_tag, version=new_version): pkg.fetchzip.get(platform)
+        for platform, tmpl in pkg.platforms.items()
+    }
     new_url_hash: dict[str, str] = {}
     with ThreadPoolExecutor(max_workers=HASH_WORKERS) as pool:
-        futures = {pool.submit(sri_hash, url): url for url in unique_new_urls}
+        futures = {
+            (
+                pool.submit(sri_hash, url) if strip_root is None
+                else pool.submit(sri_fetchzip_hash, url, strip_root)
+            ): url
+            for url, strip_root in unique_new_urls.items()
+        }
         for future in as_completed(futures):
             new_url_hash[futures[future]] = future.result()
 

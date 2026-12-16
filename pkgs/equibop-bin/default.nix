@@ -55,7 +55,7 @@ let
   srcs = {
     "aarch64-darwin" = fetchzip {
       url = "https://github.com/Equicord/Equibop/releases/download/v${version}/Equibop-${version}-universal-mac.zip";
-      hash = "sha256-8FM07WzPcQLzPQZ2qgalA6ZPpo5sPYKSV+FqBPhxUqI=";
+      hash = "sha256-lsmLCuL01/qr/3n8yVdsX9Q4NS8a1r29SzpJzuIIHCw=";
       stripRoot = false;
     };
 
