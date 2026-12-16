@@ -4,50 +4,50 @@
     {
       "name": "auto-save",
       "source": "med:auto-save",
-      "ref": "v0.2.13",
-      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
+      "ref": "v0.2.15",
+      "sha": "3f8a80159d0acf5d08a63e4f81d86ed323916b3d"
     },
     {
       "name": "dired",
       "source": "med:dired",
-      "ref": "v0.2.13",
-      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
+      "ref": "v0.2.15",
+      "sha": "3f8a80159d0acf5d08a63e4f81d86ed323916b3d"
     },
     {
       "name": "git",
       "source": "med:git",
-      "ref": "v0.2.13",
-      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
+      "ref": "v0.2.15",
+      "sha": "3f8a80159d0acf5d08a63e4f81d86ed323916b3d"
     },
     {
       "name": "images",
       "source": "med:images",
-      "ref": "v0.2.13",
-      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
+      "ref": "v0.2.15",
+      "sha": "3f8a80159d0acf5d08a63e4f81d86ed323916b3d"
     },
     {
       "name": "picker",
       "source": "med:picker",
-      "ref": "v0.2.13",
-      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
+      "ref": "v0.2.15",
+      "sha": "3f8a80159d0acf5d08a63e4f81d86ed323916b3d"
     },
     {
       "name": "plugins",
       "source": "med:plugins",
-      "ref": "v0.2.13",
-      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
+      "ref": "v0.2.15",
+      "sha": "3f8a80159d0acf5d08a63e4f81d86ed323916b3d"
     },
     {
       "name": "structural",
       "source": "med:structural",
-      "ref": "v0.2.13",
-      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
+      "ref": "v0.2.15",
+      "sha": "3f8a80159d0acf5d08a63e4f81d86ed323916b3d"
     },
     {
       "name": "which-key",
       "source": "med:which-key",
-      "ref": "v0.2.13",
-      "sha": "76dd061dd2ea306442179ace2a28535369a109b7"
+      "ref": "v0.2.15",
+      "sha": "3f8a80159d0acf5d08a63e4f81d86ed323916b3d"
     }
   ]
 }
