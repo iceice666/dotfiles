@@ -217,7 +217,7 @@ Misconfiguration here affects reachability or trust boundaries. Read
   target cacert version.
 - Managed browser: use unique session names, close only owned sessions, never
   copy personal profiles or disable the browser sandbox (`pkgs/playwright-cli/README.md`).
-- Temporary pins (Node.js, Bun canary) must be removed once upstream catches up;
+- Temporary pins (Node.js, Bun) must be removed once upstream catches up;
   keep their regression tests.
 
 ## Code Style
