@@ -16,38 +16,38 @@ final: prev: {
         touch "$out"
       '';
 
-  # Temporary official canary pin until a stable Bun includes the CA revocations.
-  # The rolling URL is hash-pinned: a replaced asset fails closed.
+  # Temporary stable pin until nixpkgs ships a Bun that includes the CA
+  # revocations (oven-sh/bun#46159, first released in 1.4.4).
   bun = prev.bun.overrideAttrs (old: {
-    version = "1.4.4-canary.1-963452075";
+    version = "1.4.5";
     src =
       let
         sources = {
           aarch64-darwin = {
             file = "bun-darwin-aarch64.zip";
-            hash = "sha256-F5ZU0l5klMX3kA0sLK9hhahX7l5MlwahS5WeLDao6Zc=";
+            hash = "sha256-tda8LhPK8U5XyJZh6J79Bz/xYWW0G/5DiCYWQQYJzRA=";
           };
           aarch64-linux = {
             file = "bun-linux-aarch64.zip";
-            hash = "sha256-c0HDsVcsTBx/NyNgtaFzExgMrBHdZw4KL2o67BzkDQU=";
+            hash = "sha256-GGVqO/DqVkH1eWrkITt1JVV5pwoP3tLzN5M3hVaM34Q=";
           };
           x86_64-linux = {
             file = "bun-linux-x64-baseline.zip";
-            hash = "sha256-Tse7kHXZVEL69rfLyNlwd2GOdJ1o81FOdutERKhqfMY=";
+            hash = "sha256-3LI6GKHC//EtV7zvaW27tC62f94p9DgW7LWVRZokxGM=";
           };
           x86_64-darwin = {
             file = "bun-darwin-x64-baseline.zip";
-            hash = "sha256-XqSi8lDWGRrXsLlMJw9dehBVfGEQbGXgb1X//ADpabg=";
+            hash = "sha256-+wEhc5p+gOdRG2v+TSEWQitIuhigE6yt7wxCU0jpWJE=";
           };
         };
         source = sources.${final.stdenv.hostPlatform.system};
       in
       final.fetchurl {
-        url = "https://github.com/oven-sh/bun/releases/download/canary/${source.file}";
+        url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/${source.file}";
         inherit (source) hash;
       };
     meta = old.meta // {
-      changelog = "https://github.com/oven-sh/bun/pull/46159";
+      changelog = "https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5";
     };
   });
 

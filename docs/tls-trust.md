@@ -46,10 +46,9 @@ and usage-keeper images are separate boundaries, see `hosts/lumo/README.md`).
 ## Bun
 
 Bun is temporarily pinned (`lib/flake/overlays/global-patches.nix`) to the
-official patched `1.4.4-canary.1+963452075` assets with fixed hashes, explicitly
-approved by the operator. The canary URL is rolling: replacement causes a hash
-failure, never a silent update. Replace this exception with a verified fixed
-stable release when available. Updating external Bun cannot update an already
+official stable `1.4.5` release assets with fixed hashes, because nixpkgs still
+ships a Bun without the CA revocations (oven-sh/bun#46159, first released in
+`1.4.4`). Drop the override once nixpkgs' Bun is `1.4.4` or newer. Updating external Bun cannot update an already
 compiled standalone binary: Claude Code (`claude-code-bin`) embeds its own Bun
 runtime and CA store, so neither this pin nor `dotfiles-cacert` applies to it.
 

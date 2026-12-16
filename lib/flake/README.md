@@ -73,7 +73,7 @@ Shared module injection:
 - `nodejs.nix` — temporary official Node.js binary pins through `pkgs/nodejs-bin` (24.x for the CLI and Playwright, 22.x for consumers such as Bitwarden). Remove once both locked package sets provide equivalent fixes; keep `scripts/tests/test-nodejs-security.mjs`. See `docs/tls-trust.md` and `pkgs/nodejs-bin/README.md`.
 - `binaries.nix` — repo packages under `pkgs/`.
 - `linux-gui.nix` — Linux-only packages (`niri-scratchpad-helper`, `reimu-on-starlit-water`). Attributes are omitted, not thrown, on non-Linux.
-- `global-patches.nix` — the filtered `dotfiles-cacert` bundle, the temporary Bun canary pin (see `docs/tls-trust.md`), and the `direnv` build fix (strips `-linkmode=external`).
+- `global-patches.nix` — the filtered `dotfiles-cacert` bundle, the temporary stable Bun pin (see `docs/tls-trust.md`), and the `direnv` build fix (strips `-linkmode=external`).
 - an inline `ghostty` selection: the fork's flake package on Linux, `pkgs/ghostty-bin` on Darwin.
 
 Package notes:
