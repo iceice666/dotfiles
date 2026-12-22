@@ -5,9 +5,10 @@ let
 
   # supervise-daemon keeps each log open, so copy and truncate in place
   # instead of moving the file. Size-gated so the audit collector at 04:05
-  # still sees a full day of most service logs.
+  # still sees a full day of most service logs. tailscaled comes from APK, whose
+  # own rule in /etc/logrotate.d is unused: Alpine's logrotate is not installed.
   config = pkgs.writeText "lumo-logrotate.conf" ''
-    /var/log/lumo/*.log {
+    /var/log/lumo/*.log /var/log/tailscaled.log {
       size 50M
       rotate 4
       compress
