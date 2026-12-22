@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/gaboolic/rime-frost/archive/refs/tags/${version}.tar.gz";
-    hash = "sha256-lv7dW1oyKutIkbp7u9IgAzGwb0qkMceOy1mkL+FgCvs=";
+    hash = "sha256-qg8y3qF6t+PxKEldOWhwNB+HwkLQkpeedCWvbKWWTvQ=";
   };
 
   dontConfigure = true;

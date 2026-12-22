@@ -11,7 +11,7 @@ let
   srcs = {
     "aarch64-darwin" = fetchurl {
       url = "https://github.com/0xERR0R/blocky/releases/download/v${version}/blocky_v${version}_Darwin_arm64.tar.gz";
-      hash = "sha256-YnjFYJMQy/2PzH1j3DFL2uPATFIGbWQlcVmK75oyyos=";
+      hash = "sha256-VbgoFj1mctwxCflWwds/XbbVK985f2AGDVvtZVQdbYQ=";
     };
 
     "aarch64-linux" = fetchurl {
