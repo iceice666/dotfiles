@@ -9,70 +9,87 @@ globs:
 
 # Update Packages
 
-Update every custom package under `pkgs/` and any nested local package flakes to the latest upstream release or revision.
+Update the custom packages under `pkgs/` to their latest upstream release. The
+script does almost all of the work. Do not investigate packages by hand, and do
+not start subagents, unless the script reports an error.
 
-## Scope
+## 1. Run the script
 
-- Review all custom package derivations under `pkgs/`.
-- Parallelize independent package investigation with task subagents, grouped by package or package family, while keeping each assignment scoped to exact files.
-- For binary assets, only update the Linux AMD64 and macOS ARM64 artifacts (`linux_amd64` / `x86_64-linux` and `macos_aarch64` / `aarch64-darwin`). Ignore Linux ARM64, macOS x86_64, and other platform assets unless the package has no matching Linux AMD64 or macOS ARM64 artifact.
-- Update `version`, `tag`, `rev`, `hash`, `vendorHash`, `cargoHash`, and source URLs as needed.
-- Update related lock files only when required by a local package flake.
-- Do not update top-level flake inputs unless a custom package explicitly requires it.
-- Do not touch plaintext secrets.
+```sh
+git status --short              # note unrelated user changes first
+scripts/update-pkgs --dry-run   # about 1 second: versions only, no downloads
+scripts/update-pkgs             # writes new versions and hashes
+```
 
-## Package update strategies
+Pass package names to limit the run: `scripts/update-pkgs claude-code-bin`.
 
-### GitHub release binaries (most packages)
+Output lines: `✓` updated, `-` already current, `✗` error (exit code 1). If
+every line is `-`, there is nothing to do: stop here and say so.
 
-Packages: `blocky-bin`, `claude-code-bin`, `cliproxyapi-bin`, `default-browser`, `equibop-bin`, `helium-bin`, `med-bin`, `utiluti`.
+The script covers `blocky-bin`, `claude-code-bin`, `default-browser`,
+`equibop-bin`, `helium-bin`, `med-bin`, `rime-frost`, and `utiluti`.
 
-Exception: `claude-code-bin` shares one `version` across all four platforms and lumo (`aarch64-linux`) runs it for the daily audit, so update every platform hash for it, not only Linux AMD64 and macOS ARM64. `scripts/update-pkgs claude-code-bin` does this.
+How it decides what to change:
 
-For each:
-1. Read `pkgs/<name>/default.nix` to extract `repo`, `version`, `tag_prefix`, and platform URLs.
-2. Query the GitHub API for the latest release: `gh api /repos/<owner>/<repo>/releases/latest` (or scan releases for non-standard tag prefixes).
-3. Select only assets for Linux AMD64 and macOS ARM64:
-   - upstream asset names: `linux_amd64`, `linux-amd64`, `linux-x64`, `x86_64-linux`, `darwin-arm64`, `macos_aarch64`, `macos-arm64`, or `aarch64-darwin`;
-   - Nix platform keys: `x86_64-linux` and `aarch64-darwin`.
-4. Download the selected platform archives and compute SRI sha256 hashes. Use `scripts/prefetch-hashes` which downloads URLs and outputs `<url> <sri-hash>` pairs with unambiguous mapping. Fallback to `nix-prefetch-url <url>` for a single URL.
-   - Parallelize package discovery and release lookup across packages, but **do not parallelize prefetching URLs for the same package**.
-   - **NEVER run parallel `nix-prefetch-url` calls for a package**: Results arrive in completion order (fastest first), not dispatch order. Even parallel calls within a single package (across platforms) will scramble hash-to-URL mapping. Always prefetch selected package URLs sequentially — one URL at a time. Use timeouts of 300-600s for large files (DMGs, multi-100MB archives).
-   - **Use build errors to correct hashes**: If you suspect a hash mapping error, run `nix build .#<name>` — the error message will show the correct hash for the URL.
-5. Replace `version` and only the Linux AMD64 and macOS ARM64 hashes in the `.nix` file. Leave unrelated platform hashes unchanged unless the derivation does not expose platform-specific hashes.
+- The Nix file is the source of truth. Every `fetchurl` / `fetchzip` whose URL
+  interpolates `${version}` gets a new hash, on every platform. A URL pinned to
+  a literal version (for example `helium-bin` on `x86_64-darwin`) is left alone.
+- `fetchurl` of a GitHub release asset uses the sha256 digest that GitHub
+  publishes, so nothing is downloaded. Other `fetchurl` URLs go through
+  `nix store prefetch-file`. `fetchzip` runs the real fetcher from the locked
+  nixpkgs with a fake hash and reads the hash Nix reports; this is the only
+  slow step (`equibop-bin` downloads about 220 MB).
+- To add a package, add one `Package(name, repo)` line to `PACKAGES`. To stop
+  a platform from following new releases, write its URL with a literal version.
 
-### Source tarballs
+On `✗`, read the reason and fix only that package. Typical causes: a release
+without the expected asset (for example `helium-linux` has not published the
+tag that `helium-macos` has), or a URL that interpolates something other than
+`${version}`. Do not hash by hand what the script already wrote.
 
-Packages: `rime-frost`, `rime-octagram-zh-hant-essay-bgw`.
+## 2. Packages the script does not cover
 
-For each:
-1. Check upstream tags or media URLs for the latest version.
-2. `nix-prefetch-url <url>` to get the new hash.
-3. Update `version` and `hash`.
+Leave these alone during a routine update, unless the user names one:
 
-### Local Rust packages
+| Package | Why |
+|---|---|
+| `rime-octagram-zh-hant-essay-bgw` | Pinned to a commit of `lotem/rime-octagram-data`. To bump: new commit in the URL, `version` = commit date, hash from `scripts/prefetch-hashes <url>`. |
+| `cliproxyapi-bin` | Runs auth and routing on lumo; bump it only on request. Hashes: GitHub release digests, or `scripts/prefetch-hashes`. Validate with `just lumo-build`. |
+| `ghostty-bin` | Personal fork; needs a new release build first. See `pkgs/ghostty-bin/README.md`. |
+| `nodejs-bin` | Security pin. See `pkgs/nodejs-bin/README.md` and `docs/tls-trust.md`. |
+| `cliproxyapi-usage-keeper-plugin` | Tied to the lumo database migration state. See `hosts/lumo/README.md`. |
+| `playwright-cli` | npm package with `package-lock.json` and `npmDepsHash`. See `pkgs/playwright-cli/README.md`. |
+| `appearance-scheduler`, `framework-shell-state`, `themegen`, `cliproxyapi-account-quota`, `sleepguard` | Local source with no upstream release. |
 
-Packages: `appearance-scheduler`, `framework-eww-state`, `themegen`.
+Do not update top-level flake inputs, and do not touch plaintext secrets.
 
-For each:
-1. Check `Cargo.toml` and `Cargo.lock` for dependency or version changes.
-2. If the package version changed, update `version` in `default.nix`.
-3. If `Cargo.lock` changed, update the `cargoLock.lockFile` reference (or `cargoHash` if applicable). Let `nix build` tell you the expected hash.
+## 3. Validate
 
+Build only the packages that changed, in one `nix build` call, on the current
+platform. The build downloads each source once and checks it against the new
+hash.
 
-## Validation
+```sh
+nix build --no-link .#claude-code-bin .#equibop-bin .#med-bin
+```
 
-- Run `just fmt` after editing.
-- Keep validation scoped to the selected platforms: Linux AMD64 (`x86_64-linux`) and macOS ARM64 (`aarch64-darwin`).
-- Run the narrowest relevant build or check that validates the changed packages:
-  - Standalone packages: `nix build .#<name>` — works for most overlay packages on their supported platform.
-  - Some packages are not exposed as standalone flake outputs on `aarch64-darwin` (e.g. `helium-bin` uses the local `pkgs/helium-bin` package through the overlay but is not in `packages.aarch64-darwin`). For these, validate through the macOS ARM64 host build: `nix build .#darwinConfigurations.m5pro.config.system.build.toplevel --dry-run` or the matching `just <host>-build` recipe.
-  - Linux-only packages (`blocky-bin`, `cliproxyapi-bin`) cannot be built on darwin. Validate Linux AMD64 hashes through a linux host build, or accept that sequential prefetching is authoritative and document the gap.
-- If validation cannot be completed, explain the blocker in the commit body or final response.
+- Flake outputs exist for `claude-code-bin`, `equibop-bin`, `rime-frost`, and
+  `med-bin` (where supported), plus `blocky-bin` on Linux, and `utiluti` and
+  `default-browser` on macOS.
+- `helium-bin` has no flake output. Validate it with `just build`, and only
+  when it changed.
+- Hashes for other platforms cannot be built here. Digest hashes come straight
+  from GitHub and need no further check; say in the final response which
+  platforms were not built.
+- `just fmt` is not needed when only versions and hashes changed. Run it if
+  you edited a Nix file by hand.
 
-## Commit
+## 4. Commit
 
-- Inspect `git status` before editing and avoid including unrelated user changes.
-- Commit only the changes you made.
-- Stage and review only the changes you made, write the repository-compliant message yourself, and commit directly with `git commit`.
-- Use a Conventional Commit subject in this repository's format, for example `chore(pkgs/flake): update custom package versions`.
+- Stage only the `pkgs/` files the update changed. Do not include unrelated
+  user changes.
+- Review the staged diff, then commit directly with `git commit`.
+- Use this repository's Conventional Commit format. One package:
+  `chore(pkgs/med-bin): update to 0.2.16`. Several:
+  `chore(pkgs/flake): update custom package versions`, with one
+  `name: old → new` line per package in the body.
