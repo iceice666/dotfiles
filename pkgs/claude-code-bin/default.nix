@@ -8,27 +8,27 @@
 
 let
   pname = "claude-code-bin";
-  version = "2.1.341";
+  version = "2.1.354";
 
   srcs = {
     "aarch64-darwin" = fetchurl {
       url = "https://github.com/anthropics/claude-code/releases/download/v${version}/claude-darwin-arm64.tar.gz";
-      hash = "sha256-mlBYxyMNiOL8+hliZBL1KjtnjVnY++/2ensJhHOVRO4=";
+      hash = "sha256-eJjcyy7WBI+hsZ3ahq3hEqodOWNOyJpQEeD/bpKHBqA=";
     };
 
     "x86_64-darwin" = fetchurl {
       url = "https://github.com/anthropics/claude-code/releases/download/v${version}/claude-darwin-x64.tar.gz";
-      hash = "sha256-F2XjapDHcBFOo1nB8aOpDmeW/+V+ALEWU0lMPmOTuKw=";
+      hash = "sha256-C1qBjNuNgkosxbkGowDZphmB6WZNZB0HKbR2AFlyfew=";
     };
 
     "aarch64-linux" = fetchurl {
       url = "https://github.com/anthropics/claude-code/releases/download/v${version}/claude-linux-arm64.tar.gz";
-      hash = "sha256-j9hJCU0RfzF7XM/yS8OX7c59yC87/aRAwrMwRdLnGT0=";
+      hash = "sha256-FpXdF+UHAestb0wmwCdbk3FX0vPwNn0oUac+Bbk2dC4=";
     };
 
     "x86_64-linux" = fetchurl {
       url = "https://github.com/anthropics/claude-code/releases/download/v${version}/claude-linux-x64.tar.gz";
-      hash = "sha256-Uk/Hy+/1m3qGJjTzqr6VPzWXyMOB+rkuH/rwbhScSD8=";
+      hash = "sha256-y3tZqSClUNBKrg0wpCWEOHsvFlzrhEMUJGdBezdgRew=";
     };
   };
 

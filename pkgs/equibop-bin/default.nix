@@ -50,12 +50,12 @@
 
 let
   pname = "equibop-bin";
-  version = "3.3.6";
+  version = "3.3.8";
 
   srcs = {
     "aarch64-darwin" = fetchzip {
       url = "https://github.com/Equicord/Equibop/releases/download/v${version}/Equibop-${version}-universal-mac.zip";
-      hash = "sha256-lsmLCuL01/qr/3n8yVdsX9Q4NS8a1r29SzpJzuIIHCw=";
+      hash = "sha256-w7AKcsmtzWAO9q/NAiNjI5Bu7Mu0JjB1EBpbJVSW3UQ=";
       stripRoot = false;
     };
 
@@ -67,7 +67,7 @@ let
 
     "x86_64-linux" = fetchurl {
       url = "https://github.com/Equicord/Equibop/releases/download/v${version}/equibop-${version}.tar.gz";
-      hash = "sha256-U7zLKv7s48ZymH6RV+T7TjHwXzw9ebV989zT1NtPYDg=";
+      hash = "sha256-cbPhP1cwXexL8ApUZrJBCmkh+lb9n95PQ3UhEXn/8Fk=";
     };
 
     "aarch64-linux" = fetchurl {
@@ -82,7 +82,7 @@ let
 
   sourceAssets = fetchzip {
     url = "https://github.com/Equicord/Equibop/archive/refs/tags/v${version}.tar.gz";
-    hash = "sha256-WCgpMgAzaATsfyDv92z6ko1Y11kvklW+yXyyw7FFep4=";
+    hash = "sha256-Hq0masJZ96bm1LMMw/AfdxfEUa1g1DILBUeVQ3Wx/As=";
   };
 
 in
