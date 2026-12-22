@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "git status --porcelain | grep '^??.*\\.nix' && echo 'WARNING: untracked .nix files'"
+            "command": "files=$(git -C \"$CLAUDE_PROJECT_DIR\" ls-files --others --exclude-standard -- '*.nix'); [ -z \"$files\" ] || { printf 'WARNING: untracked .nix files (git add them before building):\\n%s\\n' \"$files\" >&2; exit 2; }"
           }
         ]
       }
