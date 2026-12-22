@@ -98,8 +98,6 @@ let
         // nixpkgs.lib.optionalAttrs isLinux {
           inherit (p)
             blocky-bin
-            cliproxyapi-bin
-            cliproxyapi-account-quota
             framework-shell-state
             ;
         };

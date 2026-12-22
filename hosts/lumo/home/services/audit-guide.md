@@ -11,8 +11,7 @@ reports. It intentionally avoids decrypted secret content.
 | `:22` | LAN host SSH (Alpine `sshd`, `AllowUsers root git`) | Password auth disabled; root public-key login permitted (`prohibit-password`). This is the real host-management SSH service; see `scripts/alpine-bootstrap`. |
 | Forgejo / Woodpecker | Temporarily offline | `lumo.forgejoWoodpecker.enable = false` by default. No stack containers or port 2222 listener are expected. Persistent data and configuration are retained. Their individual status checks may report stopped (exit 3); this is intentional, not a failed enabled service. |
 | `:53` | Blocky on lumo's Tailscale address | DNS is provided over the tailnet; DoH is published through Traefik. |
-| Internal service ports | Loopback only | Dynacat, Umami, CLIProxyAPI, Prometheus, Authelia, and Traefik ping/metrics (18081/18082) bind to 127.0.0.1 behind the local Traefik. Apart from `sshd` and Traefik `:80`/`:443`, any wildcard application listener is unexpected. Tailnet accepts only 22, 53, 80, and 443; Podman interfaces only 53, 80, and 443. |
-| CLIProxyAPI (`cliproxyapi.*`) | Private clients only | Every router for this host (including `/v1`) carries a ClientIP restriction to loopback, LAN, and tailnet ranges; a public request via Cloudflare must get a Traefik 404. The `/v1` API additionally requires a per-client API key; the dashboard and `/keeper` sit behind Authelia two-factor. |
+| Internal service ports | Loopback only | Dynacat, Umami, Prometheus, Authelia, and Traefik ping/metrics (18081/18082) bind to 127.0.0.1 behind the local Traefik. Apart from `sshd` and Traefik `:80`/`:443`, any wildcard application listener is unexpected. Tailnet accepts only 22, 53, 80, and 443; Podman interfaces only 53, 80, and 443. |
 
 ## Priority Checks
 
@@ -54,8 +53,7 @@ reports. It intentionally avoids decrypted secret content.
   but the host has not rebooted; report it as an open action.
 - `input/apk-core-packages.txt` and `input/nix-service-versions.txt` are version
   baselines for the APK layer and the Nix-provided services (Traefik, Authelia,
-  PostgreSQL, Valkey, Blocky, Podman, Prometheus, CLIProxyAPI, Node, Claude
-  Code, Trivy). Trivy cannot scan `/nix/store`; compare these versions against
+  PostgreSQL, Valkey, Blocky, Podman, Prometheus, Node, Claude Code, Trivy). Trivy cannot scan `/nix/store`; compare these versions against
   advisories you know of, state the version you compared, and never claim a Nix
   package is unaffected without evidence.
 - `input/trivy-host.txt` is a Trivy scan of the Alpine APK database against the

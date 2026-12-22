@@ -39,8 +39,6 @@
     lumo-blackbox-exporter
     lumo-prometheus
     lumo-dynacat
-    lumo-cliproxyapi
-    lumo-cliproxyapi-usage-keeper
     lumo-umami
     lumo-learnharness
     lumo-forgejo

@@ -41,7 +41,7 @@ defaults, limits and validation commands are in `pkgs/nodejs-bin/README.md`.
 Restart existing Node processes after activation; old generations and running
 processes retain their old runtimes. Updating host Node does not patch Electron
 applications, user-managed fnm installations, or container images (lumo's Umami
-and usage-keeper images are separate boundaries, see `hosts/lumo/README.md`).
+image is a separate boundary, see `hosts/lumo/README.md`).
 
 ## Bun
 

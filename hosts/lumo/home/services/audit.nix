@@ -25,7 +25,6 @@ let
       pkgs.prometheus
       pkgs.prometheus-node-exporter
       pkgs.prometheus-blackbox-exporter
-      pkgs.cliproxyapi-bin
       pkgs.nodejs
       pkgs.claude-code-bin
       pkgs.trivy

@@ -189,9 +189,7 @@ Misconfiguration here affects reachability or trust boundaries. Read
 - Backends bind to loopback behind Traefik. Do not reintroduce blanket interface
   trust or wildcard listeners.
 - No Nix-managed lumo service runs as root except rootful Podman (`podman.nix`).
-- Container images are digest-pinned; bump digests deliberately. Never open a
-  migrated usage-keeper v2 database with v1.
-- `cliproxyapi.nix` touches auth and routing; quota reserves fail closed.
+- Container images are digest-pinned; bump digests deliberately.
 - Activation never runs `apk upgrade`; only `just <host>-upgrade apply` does.
 - Keep Forgejo/Woodpecker disabled until the port 22 conflict is resolved.
 

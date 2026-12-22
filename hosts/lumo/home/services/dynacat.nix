@@ -104,7 +104,6 @@ let
 
   serviceIcons = {
     authelia = "si:authelia";
-    cliproxyapi = "si:openai";
     umami = "si:umami";
     proxy = "si:traefikproxy";
   };
@@ -190,9 +189,6 @@ let
                 "max-columns" = 3;
                 widgets = [
                   (mkMonitorWidget "Public" [
-                    (mkMonitorSite "CLIProxyAPI" serviceIcons.cliproxyapi "${lab.urls.cliproxyapi}/management.html" (
-                      mkLocalUrl lab.ports.cliproxyapi "/healthz"
-                    ))
                     (mkMonitorSite "Umami" serviceIcons.umami lab.urls.analytics (
                       mkLocalUrl lab.ports.umami "/api/heartbeat"
                     ))

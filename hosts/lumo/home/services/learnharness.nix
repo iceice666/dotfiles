@@ -1,5 +1,4 @@
 {
-  config,
   lab,
   lib,
   pkgs,
@@ -33,7 +32,6 @@ let
   port = lab.ports.learnharness;
   # The official node image runs as `node` (uid/gid 1000).
   containerUid = "1000";
-  sharedApiKeyPath = config.sops.secrets.cliproxyapi-shared-api-key.path;
 
   podman = "${pkgs.podman}/bin/podman";
 
@@ -72,7 +70,7 @@ let
 
     depend() {
       need lumo-podman
-      after networking lumo-cliproxyapi
+      after networking
     }
 
     start_pre() {
@@ -86,7 +84,7 @@ in
   home.packages = [ pkgs.podman ];
 
   home.activation.lumoLearnharness =
-    lib.hm.dag.entryAfter [ "lumoDirectories" "sopsAlpine" "lumoPodman" "lumoCliproxyapi" ]
+    lib.hm.dag.entryAfter [ "lumoDirectories" "sopsAlpine" "lumoPodman" ]
       ''
         install -d -m 0755 /var/log/lumo
         # Learner data, the BYOK auth file and $HOME live in the bind mount. The
@@ -96,16 +94,12 @@ in
           ${dataDir} ${dataDir}/data ${dataDir}/auth ${dataDir}/home
 
         install -d -m 0700 -o root -g root "$(dirname ${envPath})"
-        shared_api_key="$(cat '${sharedApiKeyPath}')"
         {
           printf 'HOSTNAME=127.0.0.1\n'
           printf 'PORT=${toString port}\n'
           # Browser mode rejects API requests whose Host is not localhost or an
           # IP literal unless the name is listed here (Traefik keeps the Host).
           printf 'LH_ALLOWED_HOSTS=${lab.domains.learnharness}\n'
-          # Settings → Providers → Custom endpoint picks this up as the env-owned
-          # key; enter http://127.0.0.1:${toString lab.ports.cliproxyapi}/v1 as the base URL.
-          printf 'CUSTOM_OPENAI_API_KEY=%s\n' "$shared_api_key"
           printf 'TZ=Asia/Taipei\n'
         } > ${envPath}
         chmod 0400 ${envPath}

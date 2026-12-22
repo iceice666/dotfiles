@@ -54,12 +54,10 @@ Leave these alone during a routine update, unless the user names one:
 | Package | Why |
 |---|---|
 | `rime-octagram-zh-hant-essay-bgw` | Pinned to a commit of `lotem/rime-octagram-data`. To bump: new commit in the URL, `version` = commit date, hash from `scripts/prefetch-hashes <url>`. |
-| `cliproxyapi-bin` | Runs auth and routing on lumo; bump it only on request. Hashes: GitHub release digests, or `scripts/prefetch-hashes`. Validate with `just lumo-build`. |
 | `ghostty-bin` | Personal fork; needs a new release build first. See `pkgs/ghostty-bin/README.md`. |
 | `nodejs-bin` | Security pin. See `pkgs/nodejs-bin/README.md` and `docs/tls-trust.md`. |
-| `cliproxyapi-usage-keeper-plugin` | Tied to the lumo database migration state. See `hosts/lumo/README.md`. |
 | `playwright-cli` | npm package with `package-lock.json` and `npmDepsHash`. See `pkgs/playwright-cli/README.md`. |
-| `appearance-scheduler`, `framework-shell-state`, `themegen`, `cliproxyapi-account-quota`, `sleepguard` | Local source with no upstream release. |
+| `appearance-scheduler`, `framework-shell-state`, `themegen`, `sleepguard` | Local source with no upstream release. |
 
 Do not update top-level flake inputs, and do not touch plaintext secrets.
 

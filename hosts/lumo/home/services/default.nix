@@ -4,8 +4,6 @@
   imports = [
     ./audit.nix
     ./blocky.nix
-    ./cliproxyapi.nix
-    ./cliproxyapi-usage-keeper.nix
     ./database.nix
     ./dynacat.nix
     ./edge

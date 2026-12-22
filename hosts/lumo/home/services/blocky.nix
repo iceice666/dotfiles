@@ -19,7 +19,6 @@ let
   privateNames = with lab.domains; [
     auth
     dns
-    cliproxyapi
     analytics
     traefik
     home

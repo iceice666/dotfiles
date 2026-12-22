@@ -25,8 +25,6 @@ let
     prometheus = 18083;
     postgresql = 25432;
     authelia = 18091;
-    cliproxyapi = 20129;
-    cliproxyapiUsageKeeper = 20130;
     dynacat = 18075;
     learnharness = 18076;
     umami = 18078;
@@ -50,7 +48,6 @@ rec {
     root = baseDomain;
     auth = "auth.${root}";
     dns = "dns.${root}";
-    cliproxyapi = "cliproxyapi.${root}";
     traefik = "traefik.${root}";
     home = "home.${root}";
     learnharness = "learn.${root}";
@@ -65,7 +62,6 @@ rec {
   urls = {
     auth = "https://${domains.auth}";
     dns = "https://${domains.dns}/dns-query";
-    cliproxyapi = "https://${domains.cliproxyapi}";
     traefik = "https://${domains.traefik}";
     home = "https://${domains.home}";
     learnharness = "https://${domains.learnharness}";

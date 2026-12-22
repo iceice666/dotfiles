@@ -10,18 +10,15 @@ just lumo-build              # dry-activate root Home Manager
 just lumo-switch             # deploy root Home Manager
 just lumo-smoke              # verify OpenRC services and local endpoints
 just lumo-upgrade [apply]    # APK layer (kernel, OpenSSH, Tailscale); dry run by default
-just cliproxyapi-reset-cooldown [provider] # clear CLIProxyAPI cooldowns (default codex)
 ```
 
 Services (`home/services/`): Postgres, Valkey, git-server, Podman, Blocky,
-Prometheus, Dynacat, CLIProxyAPI, Umami, LearnHarness, the daily
-audit, and the edge stack (`edge/`: Traefik, Authelia, Cloudflare DDNS) moved
+Prometheus, Dynacat, Umami, LearnHarness, the daily audit, and the edge stack (`edge/`: Traefik, Authelia, Cloudflare DDNS) moved
 from the retired gateway Pi.
 
 ## Network exposure
 
-- Application backends (Dynacat, Umami, CLIProxyAPI, LearnHarness, Prometheus,
-  Authelia) bind to loopback and are reached only through lumo's local Traefik.
+- Application backends (Dynacat, Umami, LearnHarness, Prometheus, Authelia) bind to loopback and are reached only through lumo's local Traefik.
 - The firewall (`edge/nftables.nix`, mirrored in `scripts/alpine-bootstrap`)
   accepts only SSH, Blocky DNS, and HTTP/HTTPS on `tailscale0`, and only DNS and
   HTTP/HTTPS from `podman*`.
@@ -34,10 +31,6 @@ from the retired gateway Pi.
   header whose name is not letters, digits, and dashes.
 - Authelia `regulation` bans an account for 10 minutes after 3 failed attempts
   within 2 minutes.
-- The whole CLIProxyAPI host, including `/v1`, is restricted to
-  loopback/LAN/tailnet client IPs. Agent clients reach it over the tailnet because
-  Blocky maps the name to lumo's tailnet address; public requests through
-  Cloudflare get a 404.
 - `3dp.justaslime.dev` proxies the printer's Mainsail UI (`192.168.1.90`) and,
   under `/webcam/`, its µStreamer (`:8080`) to LAN client IPs only; tailnet and
   Cloudflare requests get a 404. Moonraker's webcam URLs must be the relative
@@ -74,9 +67,9 @@ No Nix-managed service runs as root except the rootful Podman service itself.
 
 ## Containers
 
-Rootful container images in `umami.nix` and `cliproxyapi-usage-keeper.nix` are
-digest-pinned; bump digests deliberately. They are separate runtime boundaries
-from host Node (see `docs/tls-trust.md`).
+The rootful container image in `umami.nix` is digest-pinned; bump the digest
+deliberately. It is a separate runtime boundary from host Node (see
+`docs/tls-trust.md`).
 
 **Umami** pins the upstream 3.4.1 image by digest with explicit CA mounts. Its
 data lives in lumo's host PostgreSQL 17 (`umami` role and database, password from
@@ -88,14 +81,6 @@ marks completion). Umami runs Prisma migrations on startup, so activation writes
 a `pg_dump` to `/var/lib/umami/backups/` before the first start of a changed
 image (five newest kept) and records the running image in `/var/lib/umami/image`.
 
-**Usage keeper** runs v2 (requires CLIProxyAPI 8.0.12+). It starts the binary
-directly as the image's `app` uid (100:101) with every capability dropped
-instead of the root entrypoint; `/var/lib/cliproxyapi-usage-keeper/data` is
-owned by that uid. Before the first start of a changed image, activation stops
-it, copies `app.db` (plus WAL/SHM) to a `pre-upgrade-*` directory under
-`/var/lib/cliproxyapi-usage-keeper`, and records the image in `image`. Never
-open a migrated v2 database with v1; roll back only from such a copy.
-
 **LearnHarness** (`learnharness.nix`, `https://learn.justaslime.dev`) runs the
 upstream Next.js app in browser mode. Upstream publishes no image, so lumo builds
 `localhost/learnharness:<version>-<build id>` from the hash-pinned source tag,
@@ -106,25 +91,10 @@ afterwards; superseded builds are pruned by label. The app has no user
 authentication and all browsers share its keys and data, so the host is both
 private-client-only and Authelia `two_factor`. The container runs as `node` with
 dropped capabilities; `/var/lib/learnharness` holds data, the auth file and
-`$HOME`. The shared CPA client key is injected as `CUSTOM_OPENAI_API_KEY`;
-configure Settings → Providers → Custom endpoint with `http://127.0.0.1:20129/v1`
-and API-key mode. Since 0.6 the API refuses non-IP, non-localhost `Host`
-names, so the env file lists the public domain in `LH_ALLOWED_HOSTS`. To
-upgrade, bump `version`, `hash` and, deliberately, the base-image digest.
-
-## CLIProxyAPI
-
-lumo runs CLIProxyAPI 8.x; the generated `config.yaml` still uses the legacy
-layout, which v8 reads unchanged. The shared client key lives in
-`sensitive/shared/cliproxyapi.yaml`.
-
-The `account-quota` scheduler polls each Codex/Claude OAuth usage endpoint,
-caches observations for `poll_interval_seconds` (900), and fails closed when it
-cannot verify the reserve per upstream `AuthID`. A reserve withholds the account
-once *either* the five-hour or the weekly window reaches its ceiling; the
-per-account percentages in `sensitive/hosts/lumo/account-quota.yaml` cover both
-windows unless a `weekly_reserve_percent_by_auth_id` entry overrides the weekly
-one.
+`$HOME`. Configure a model provider in Settings → Providers. Since 0.6 the API
+refuses non-IP, non-localhost `Host` names, so the env file lists the public
+domain in `LH_ALLOWED_HOSTS`. To upgrade, bump `version`, `hash` and,
+deliberately, the base-image digest.
 
 ## Forgejo and Woodpecker (offline)
 

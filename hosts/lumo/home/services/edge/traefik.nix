@@ -239,44 +239,6 @@ let
             tls.certResolver = "letsencrypt";
           };
 
-          # The whole CPA host is private: agent clients sit on the tailnet and
-          # Blocky resolves the name to lumo's tailnet address, so nothing
-          # legitimate arrives through Cloudflare.
-          cliproxyapi-http = {
-            rule = mkPrivateHostRule lab.domains.cliproxyapi;
-            entryPoints = [ "web" ];
-            middlewares = [ "redirect-to-https@file" ];
-            service = "noop@internal";
-          };
-
-          # /v1/* — API, clients authenticate with their own API key.
-          # Explicit priority (matches umami-api) so this always wins over the
-          # broader Authelia-gated `cliproxyapi` dashboard router below.
-          cliproxyapi-api = {
-            rule = mkPrivateHostPathRule lab.domains.cliproxyapi "PathPrefix(`/v1`)";
-            entryPoints = [ "websecure" ];
-            priority = 1000;
-            service = "cliproxyapi";
-            tls.certResolver = "letsencrypt";
-          };
-          # Same-origin Keeper route must outrank the broader CPAMC dashboard.
-          cliproxyapi-keeper = {
-            rule = mkPrivateHostPathRule lab.domains.cliproxyapi "(Path(`/keeper`) || PathPrefix(`/keeper/`))";
-            entryPoints = [ "websecure" ];
-            priority = 1000;
-            middlewares = [ "authelia@file" ];
-            service = "cliproxyapi-usage-keeper";
-            tls.certResolver = "letsencrypt";
-          };
-
-          # Dashboard — Authelia protected
-          cliproxyapi = {
-            rule = mkPrivateHostRule lab.domains.cliproxyapi;
-            entryPoints = [ "websecure" ];
-            middlewares = [ "authelia@file" ];
-            service = "cliproxyapi";
-            tls.certResolver = "letsencrypt";
-          };
           forgejo-http = {
             rule = mkHostRule lab.domains.forgejo;
             entryPoints = [ "web" ];
@@ -426,12 +388,6 @@ let
         {
           authelia.loadBalancer.servers = [
             { url = "http://127.0.0.1:${toString lab.ports.authelia}"; }
-          ];
-          cliproxyapi.loadBalancer.servers = [
-            { url = "http://127.0.0.1:${toString lab.ports.cliproxyapi}"; }
-          ];
-          cliproxyapi-usage-keeper.loadBalancer.servers = [
-            { url = "http://127.0.0.1:${toString lab.ports.cliproxyapiUsageKeeper}"; }
           ];
           forgejo.loadBalancer.servers = [
             { url = "http://127.0.0.1:${toString lab.ports.forgejo}"; }
