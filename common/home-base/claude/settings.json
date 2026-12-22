@@ -6,7 +6,8 @@
   },
   "attribution": {
     "commit": "",
-    "pr": ""
+    "pr": "",
+    "sessionUrl": false
   },
   "includeGitInstructions": false,
   "permissions": {
@@ -21,7 +22,6 @@
     ],
     "ask": [
       "Bash(git push *)",
-      "Bash(git push --force*)",
       "Bash(gh pr merge *)",
       "Bash(npm publish *)",
       "Bash(pnpm publish *)",
@@ -37,19 +37,6 @@
     "disableBypassPermissionsMode": "disable"
   },
   "model": "opus",
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "timeout 300 true || echo 'long-running cmd: add --timeout'"
-          }
-        ]
-      }
-    ]
-  },
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh",
@@ -57,7 +44,6 @@
   },
   "spinnerTipsEnabled": false,
   "effortLevel": "high",
-  "advisorModel": "opus",
   "awaySummaryEnabled": false,
   "autoUpdatesChannel": "stable",
   "tui": "fullscreen",
