@@ -15,8 +15,8 @@ let
     };
 
     "aarch64-linux" = fetchurl {
-      url = "https://github.com/0xERR0R/blocky/releases/download/v0.34.0/blocky_v0.34.0_Linux_arm64.tar.gz";
-      hash = "sha256-GgeqUrEn110VWEcGx2hDufo3Br4TOw17lrLKZbpPVh8=";
+      url = "https://github.com/0xERR0R/blocky/releases/download/v${version}/blocky_v${version}_Linux_arm64.tar.gz";
+      hash = "sha256-Ff6Awf1BNu+npQZnh3IL0KTRcEZafRW+DXzeMKzhH9I=";
     };
     "x86_64-linux" = fetchurl {
       url = "https://github.com/0xERR0R/blocky/releases/download/v${version}/blocky_v${version}_Linux_x86_64.tar.gz";
