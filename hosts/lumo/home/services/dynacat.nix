@@ -95,7 +95,7 @@ let
     mkHostPanel "dns"
       {
         dnsRate = mkPromReq ''sum(rate(blocky_query_total{instance="lumo"}[5m]))'';
-        cache = mkPromReq ''sum(blocky_cache_entry_count{instance="lumo"})'';
+        cache = mkPromReq ''sum(blocky_cache_entries{instance="lumo"})'';
       }
       ''
         <li class="flex justify-between"><span>DNS/s</span><span class="color-highlight">{{ printf "%.1f" ((.Subrequest "dnsRate").JSON.Float "data.result.0.value.1") }}</span></li>
