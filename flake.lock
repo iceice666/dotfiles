@@ -290,6 +290,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "reimu-on-starlit-water": "reimu-on-starlit-water",
         "sops-nix": "sops-nix",
+        "tatami": "tatami",
         "treefmt-nix": "treefmt-nix"
       }
     },
@@ -341,6 +342,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tatami": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798120294,
+        "narHash": "sha256-Cw03cqo2Sc18O4bJjUsk63fhbCUCKoj2n9bJ4CpcOYA=",
+        "owner": "iceice666",
+        "repo": "tatami",
+        "rev": "3d2d5fb952f03f79fa07e64323dbd9df82ea7a5b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "iceice666",
+        "repo": "tatami",
         "type": "github"
       }
     },

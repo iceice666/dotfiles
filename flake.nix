@@ -53,6 +53,11 @@
       flake = false;
     };
 
+    tatami = {
+      url = "github:iceice666/tatami";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
   };
 
   outputs =

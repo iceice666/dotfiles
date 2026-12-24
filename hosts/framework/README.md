@@ -36,6 +36,16 @@ notifications through AstalNotifd (`notifications.tsx`), with a D-Bus activation
 file pointing at `framework-ags.service` — there is no Mako. Theme files come
 from `themegen/framework/.config/ags/`.
 
+## Tatami
+
+`home/gui.nix` enables `programs.tatami` from the `tatami` flake input. Its
+Home Manager module runs `tatami-core.service` and `tatami-shell.service`, and
+writes `~/.config/niri/tatami.kdl`. `niri-config.kdl` includes that file last,
+so its `Mod+Space` (Launchpad), `Mod+T`, `Alt+G`, and `Alt+J` binds replace the
+earlier ones. fuzzel stays for `Alt+N`, `Alt+J`, and the clipboard menu.
+
+To update it, push to `github:iceice666/tatami`, then run `just update tatami`.
+
 ## Appearance scheduling
 
 `home/gui.nix` uses Home Manager's `services.darkman` with coarse Taipei

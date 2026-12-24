@@ -97,7 +97,6 @@ binds {
     Mod+Alt+P hotkey-overlay-title="Power off monitors" { power-off-monitors; }
     Mod+Alt+L allow-when-locked=true hotkey-overlay-title="Lock screen" { spawn "@lockScreen@" "lock"; }
 
-    Mod+Space hotkey-overlay-title="Open launcher" { spawn "@fuzzel@"; }
     Mod+T hotkey-overlay-title="Open Ghostty" { spawn "@ghostty@"; }
     Mod+E hotkey-overlay-title="Open files" { spawn "@nautilus@"; }
 
@@ -180,3 +179,6 @@ workspace "home"
 
 // Scratchpad helper uses this persistent workspace as the hidden target.
 workspace "scratch"
+
+// Tatami replaces some of the keys above, so this line must stay last.
+include "tatami.kdl"

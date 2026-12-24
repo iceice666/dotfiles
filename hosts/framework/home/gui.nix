@@ -3,6 +3,7 @@
   lib,
   pkgs,
   unstablePkgs,
+  inputs,
   avatarImage ? null,
   agsReload,
   mediaKey,
@@ -593,7 +594,6 @@ let
         "@equibop@"
         "@shellState@"
         "@shellStateConfig@"
-        "@fuzzel@"
         "@ghostty@"
         "@grim@"
         "@nautilus@"
@@ -611,7 +611,6 @@ let
         (lib.getExe pkgs.equibop-bin)
         shellState
         (toString shellStateConfig)
-        "${pkgs.fuzzel}/bin/fuzzel"
         "${openGhostty}/bin/open-niri-ghostty"
         "${pkgs.grim}/bin/grim"
         "${pkgs.nautilus}/bin/nautilus"
@@ -629,6 +628,7 @@ in
   imports = [
     ./ags
     ./wallpaper.nix
+    inputs.tatami.homeModules.default
   ];
 
   _module.args = {
@@ -864,6 +864,8 @@ in
   programs.fuzzel = {
     enable = true;
   };
+
+  programs.tatami.enable = true;
 
   services = {
     blueman-applet.enable = true;
