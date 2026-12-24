@@ -23,6 +23,7 @@ let
     traefik
     home
     learnharness
+    golem
     forgejo
     woodpecker
     npu

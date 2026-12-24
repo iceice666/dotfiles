@@ -16,6 +16,7 @@ lumo-blackbox-exporter
 lumo-prometheus
 lumo-dynacat
 lumo-learnharness
+lumo-golem
 lumo-umami
 "
 
@@ -26,6 +27,7 @@ done
 curl --fail --silent --show-error http://127.0.0.1:18083/-/ready >/dev/null
 curl --fail --silent --show-error http://127.0.0.1:18075/ >/dev/null
 curl --fail --silent --show-error http://127.0.0.1:18076/ >/dev/null
+curl --fail --silent --show-error http://127.0.0.1:18084/ >/dev/null
 curl --fail --silent --show-error http://127.0.0.1:4000/metrics >/dev/null
 curl --fail --silent --show-error http://127.0.0.1:18078/api/heartbeat >/dev/null
 nslookup dns.justaslime.dev 100.120.152.7 |

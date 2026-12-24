@@ -30,6 +30,10 @@ let
   # route, so tailnet traffic is never SNATed to a LAN source.
   mkLanHostRule = host: "${mkHostRule host} && ClientIP(`${lab.network.lan.cidr}`)";
 
+  # Tailnet-only: excludes the LAN and Cloudflare-proxied requests.
+  mkTailnetHostRule =
+    host: "${mkHostRule host} && (ClientIP(`100.64.0.0/10`) || ClientIP(`fd7a:115c:a1e0::/48`))";
+
   # Mainsail/Moonraker web UI and µStreamer webcam on the 3D printer.
   printerAddress = "192.168.1.90";
 
@@ -348,6 +352,22 @@ let
             tls.certResolver = "letsencrypt";
           };
 
+          golem-http = {
+            rule = mkTailnetHostRule lab.domains.golem;
+            entryPoints = [ "web" ];
+            middlewares = [ "redirect-to-https@file" ];
+            service = "noop@internal";
+          };
+
+          # No Authelia: the phone client sends its own bearer token, and the
+          # web pages have Golem's token login.
+          golem = {
+            rule = mkTailnetHostRule lab.domains.golem;
+            entryPoints = [ "websecure" ];
+            service = "golem";
+            tls.certResolver = "letsencrypt";
+          };
+
           printer-http = {
             rule = mkLanHostRule lab.domains.printer;
             entryPoints = [ "web" ];
@@ -406,6 +426,9 @@ let
           ];
           learnharness.loadBalancer.servers = [
             { url = "http://127.0.0.1:${toString lab.ports.learnharness}"; }
+          ];
+          golem.loadBalancer.servers = [
+            { url = "http://127.0.0.1:${toString lab.ports.golem}"; }
           ];
           printer.loadBalancer.servers = [ { url = "http://${printerAddress}"; } ];
           printer-webcam.loadBalancer.servers = [ { url = "http://${printerAddress}:8080"; } ];

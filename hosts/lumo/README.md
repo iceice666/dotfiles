@@ -13,12 +13,12 @@ just lumo-upgrade [apply]    # APK layer (kernel, OpenSSH, Tailscale); dry run b
 ```
 
 Services (`home/services/`): Postgres, Valkey, git-server, Podman, Blocky,
-Prometheus, Dynacat, Umami, LearnHarness, the daily audit, and the edge stack (`edge/`: Traefik, Authelia, Cloudflare DDNS) moved
+Prometheus, Dynacat, Umami, LearnHarness, Golem, the daily audit, and the edge stack (`edge/`: Traefik, Authelia, Cloudflare DDNS) moved
 from the retired gateway Pi.
 
 ## Network exposure
 
-- Application backends (Dynacat, Umami, LearnHarness, Prometheus, Authelia) bind to loopback and are reached only through lumo's local Traefik.
+- Application backends (Dynacat, Umami, LearnHarness, Golem, Prometheus, Authelia) bind to loopback and are reached only through lumo's local Traefik.
 - The firewall (`edge/nftables.nix`, mirrored in `scripts/alpine-bootstrap`)
   accepts only SSH, Blocky DNS, and HTTP/HTTPS on `tailscale0`, and only DNS and
   HTTP/HTTPS from `podman*`.
@@ -95,6 +95,44 @@ dropped capabilities; `/var/lib/learnharness` holds data, the auth file and
 refuses non-IP, non-localhost `Host` names, so the env file lists the public
 domain in `LH_ALLOWED_HOSTS`. To upgrade, bump `version`, `hash` and,
 deliberately, the base-image digest.
+
+## Golem
+
+`golem.nix` runs the core of [Golem](https://github.com/iceice666/golem), a
+personal assistant, at `https://golem.justaslime.dev`. The route accepts tailnet
+clients only (not the LAN). It has no Authelia in front, because the phone
+client sends its own bearer token and the web pages have Golem's token login.
+
+`pkgs/golem` builds the core and its WASM plugins from the `golem` flake input;
+Hex and Cargo dependencies are pinned by upstream's own lock files. To upgrade,
+run `just update golem` and `just lumo-switch`. If Wasmex changed, update the
+two NIF checksums in `pkgs/golem/default.nix` too.
+
+Both tokens are in `sensitive/hosts/lumo/golem.yaml` and can approve cards, so
+treat them as passwords: `httpToken` is the web login, `phoneToken` is for the
+Android client. `start_pre` renders them into `/run/lumo-golem`, which the
+service can read but not change.
+
+The service runs as `golem`, whose home `/var/lib/golem` holds its own Claude
+login and all state. Log it in once, or again when the login expires:
+
+```sh
+ssh -t root@lumo lumo-golem-run claude auth login
+```
+
+`lumo-golem-run` runs any command as that account, for example
+`lumo-golem-run golem plugins --db /var/lib/golem/golem.db`.
+
+- The assistant's runs share the `golem` account and have no shell. There is no
+  OS sandbox: they may read Golem's own tokens and world-readable host files.
+  Keep `allow_shell` off.
+- The assistant cannot build plugin changes here (no build sandbox on Linux).
+- An installed plugin lives in the database, so an upgrade does not replace it.
+  When upstream changes `plugins/conversation`, stop the service and run
+  `echo :quit | lumo-golem-run golem dev --reinstall --db /var/lib/golem/golem.db
+  --config /run/lumo-golem/golem.toml ../plugins/conversation`, then start it.
+- Nothing backs up `/var/lib/golem` yet. Copy `golem.db` with SQLite's `.backup`,
+  not `cp`, while the service runs; `plugins.git` can be copied.
 
 ## Forgejo and Woodpecker (offline)
 
