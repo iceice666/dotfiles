@@ -62,6 +62,7 @@ in
 
   # Build/test-only Node consumers. Runtime consumers (e.g. zed-editor) keep the
   # pinned runtime and build locally.
+  gleam = prev.gleam.override { nodejs = buildOnlyNodejs; };
   # Only nixpkgs-unstable's libmysofa takes nodejs (for its tests).
   libmysofa =
     if prev.libmysofa.override.__functionArgs ? nodejs then

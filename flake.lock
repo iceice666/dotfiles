@@ -121,6 +121,22 @@
         "type": "github"
       }
     },
+    "golem": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798087977,
+        "narHash": "sha256-+/8k/Waa9C+wfjJuMCb7TopZhMbeeb630X89WhdVUJ4=",
+        "owner": "iceice666",
+        "repo": "golem",
+        "rev": "e97a610de9fe439ca9a617f69f352e720ad64898",
+        "type": "github"
+      },
+      "original": {
+        "owner": "iceice666",
+        "repo": "golem",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -266,6 +282,7 @@
         "ags": "ags",
         "deploy-rs": "deploy-rs",
         "ghostty": "ghostty",
+        "golem": "golem",
         "home-manager": "home-manager_2",
         "niri-scratchpad-helper": "niri-scratchpad-helper",
         "nix-darwin": "nix-darwin",

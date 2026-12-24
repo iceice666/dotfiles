@@ -99,6 +99,7 @@ let
           inherit (p)
             blocky-bin
             framework-shell-state
+            golem
             ;
         };
     }) systems
