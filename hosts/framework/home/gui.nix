@@ -861,7 +861,7 @@ in
         "lock"
         "--daemonize"
       ];
-      tray_pinned = [ "Fcitx" ];
+      bar_font = "Sarasa Mono TC";
     };
   };
 

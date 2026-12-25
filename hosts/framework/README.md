@@ -34,8 +34,8 @@ stays for `Alt+N`, `Alt+J`, and the clipboard menu.
 
 Tatami also draws the bar, the tray, and the notifications, and it handles the
 `XF86*` keys. A D-Bus activation file starts `tatami-core.service` for the first
-notification. `programs.tatami.settings` has the lock command and the pinned
-tray icons. The colors come from `themegen/framework/.config/tatami/`.
+notification. `programs.tatami.settings` has the lock command and the font
+of the bar. The colors come from `themegen/framework/.config/tatami/`.
 `services.polkit-gnome` shows the password dialogs.
 
 The control center needs two settings in `configuration/default.nix`:
