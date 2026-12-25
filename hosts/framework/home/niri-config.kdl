@@ -80,16 +80,6 @@ window-rule {
     default-window-height { proportion 0.89; }
 }
 
-layer-rule {
-    match namespace="framework-ags-bar"
-    opacity 1.0
-}
-
-layer-rule {
-    match namespace="framework-ags-control-center"
-    opacity 1.0
-}
-
 binds {
     Mod+Shift+Slash hotkey-overlay-title="Show hotkey overlay" { show-hotkey-overlay; }
 
@@ -99,17 +89,6 @@ binds {
 
     Mod+T hotkey-overlay-title="Open Ghostty" { spawn "@ghostty@"; }
     Mod+E hotkey-overlay-title="Open files" { spawn "@nautilus@"; }
-
-    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Volume up" { spawn "@mediaKey@" "speaker" "up"; }
-    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Volume down" { spawn "@mediaKey@" "speaker" "down"; }
-    XF86AudioMute allow-when-locked=true hotkey-overlay-title="Mute audio" { spawn "@mediaKey@" "speaker" "toggle"; }
-    XF86AudioMicMute allow-when-locked=true hotkey-overlay-title="Mute microphone" { spawn "@mediaKey@" "mic" "toggle"; }
-    XF86AudioPlay allow-when-locked=true hotkey-overlay-title="Play or pause media" { spawn "@shellState@" "--config-file" "@shellStateConfig@" "media" "play-pause"; }
-    XF86AudioStop allow-when-locked=true hotkey-overlay-title="Stop media" { spawn "@shellState@" "--config-file" "@shellStateConfig@" "media" "stop"; }
-    XF86AudioPrev allow-when-locked=true hotkey-overlay-title="Previous track" { spawn "@shellState@" "--config-file" "@shellStateConfig@" "media" "previous"; }
-    XF86AudioNext allow-when-locked=true hotkey-overlay-title="Next track" { spawn "@shellState@" "--config-file" "@shellStateConfig@" "media" "next"; }
-    XF86MonBrightnessUp allow-when-locked=true hotkey-overlay-title="Brightness up" { spawn "@mediaKey@" "brightness" "up"; }
-    XF86MonBrightnessDown allow-when-locked=true hotkey-overlay-title="Brightness down" { spawn "@mediaKey@" "brightness" "down"; }
 
     Mod+O repeat=false hotkey-overlay-title="Toggle overview" { toggle-overview; }
     Mod+Q repeat=false hotkey-overlay-title="Close window" { close-window; }

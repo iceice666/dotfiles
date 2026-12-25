@@ -88,12 +88,12 @@ runs GTK/GNOME color-scheme scripts on sunrise/sunset transitions.
 Framework wallpaper rotation lives in `hosts/framework/home/wallpaper.nix`.
 `host.nix` lists the set as `desktopWallpapers` (files under `assets/`, unique
 stems); `desktopWallpaper` stays the static regreet login background. Every
-wallpaper gets its own themegen render plus AGS CSS and `Themegen{,-dark}` GTK
+wallpaper gets its own themegen render plus `Themegen{,-dark}` GTK
 theme dirs at build time. The `framework-wallpaper` helper copies the chosen
 bundle to `~/.local/state/themegen/current`, which all themegen Home Manager
 links point at, then reloads apps (darkman appearance links, GTK name bounce,
 link nudges for med/Pi/Equibop dir watchers, kitty `SIGUSR1`, fish
-`themegen_generation` uvar, AGS restart, `awww img`). The darkman hook rotates to a
+`themegen_generation` uvar, Tatami color reload, `awww img`). The darkman hook rotates to a
 random different wallpaper only when the mode actually changes (sunrise/sunset
 or a manual toggle); logins and `just switch` keep the current one.
 `framework-wallpaper next` rotates manually. awww replaces swaybg.

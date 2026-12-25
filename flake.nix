@@ -31,11 +31,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    ags = {
-      url = "github:Aylur/ags/v3.1.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     ghostty.url = "github:iceice666/ghostty/1a9d07c00fc78d8ace9897d3c1d9fc101c23a2ee";
 
     golem = {

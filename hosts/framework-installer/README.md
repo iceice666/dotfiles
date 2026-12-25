@@ -24,7 +24,7 @@ Write the resulting ISO to a spare USB using your usual image writer, carefully
 checking the USB target. Writing the USB also destroys its contents.
 
 The installed OS is the Framework configuration from that snapshot, including
-Home Manager, Niri/AGS, themegen, Rime and Claude Code. The live installer is deliberately
+Home Manager, Niri/Tatami, themegen, Rime and Claude Code. The live installer is deliberately
 minimal and does not start the desktop or provision credentials.
 
 ## Back up first

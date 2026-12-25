@@ -46,7 +46,6 @@ Shared module injection:
 
 - `nixpkgs` tracks `nixos-26.05`; `nix-darwin` and `home-manager` follow the matching 26.05 branches.
 - `nixpkgs-unstable` is used through `unstablePkgsFor` and for specific packages.
-- `ags` is pinned to `v3.1.2` (Framework GTK4 shell); its matching Astal follows the upstream lock.
 - `ghostty` is pinned to a commit of the `iceice666/ghostty` fork (vertical tabs); see `pkgs/ghostty-bin/README.md`.
 - `niri-scratchpad-helper` and `reimu-on-starlit-water` are non-flake sources built by `overlays/linux-gui.nix`.
 

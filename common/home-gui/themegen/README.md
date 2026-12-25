@@ -18,7 +18,7 @@ Setting `themegen.wallpapers` (Framework passes `desktopWallpapers` from `host.n
 
 - One `themegen-cache-<host>-<id>` derivation is rendered per wallpaper; `<id>` is the file stem.
 - Rendered targets become out-of-store links to `$XDG_STATE_HOME/themegen/current/<target>`.
-- `hosts/framework/home/wallpaper.nix` bundles each cache with AGS CSS and GTK theme dirs, and its `framework-wallpaper` helper copies the selected bundle into a fresh `render.*` dir and atomically repoints `current`.
+- `hosts/framework/home/wallpaper.nix` bundles each cache with GTK theme dirs, and its `framework-wallpaper` helper copies the selected bundle into a fresh `render.*` dir and atomically repoints `current`.
 
 Copies (not store links) are deliberate: kitty only re-reads `*.auto.conf` when the mtime increases. App reload behavior:
 
@@ -31,7 +31,7 @@ Copies (not store links) are deliberate: kitty only re-reads `*.auto.conf` when 
 | kitty | `SIGUSR1` |
 | fish palette | `set -U themegen_generation …` re-sources the conf.d file in open shells |
 | GTK3 / non-libadwaita GTK4 | gtk-theme bounces through `Adwaita` |
-| AGS | service restart |
+| Tatami | `tatami ctl reload-theme` |
 | libadwaita apps | restart the app |
 
 The darkman hooks rotate on real mode changes only; `framework-wallpaper next` rotates manually and `framework-wallpaper current` prints the active id.
@@ -52,7 +52,7 @@ The darkman hooks rotate on real mode changes only; `framework-wallpaper next` r
   notarized, so Gatekeeper may require explicit approval on first launch.
   See [the fork](https://github.com/iceice666/ghostty) and
   [the pinned release](https://github.com/iceice666/ghostty/releases/tag/fork-3869d3a8a973).
-- `themegen/framework/`: Linux-only GTK, Qt, fuzzel, Niri, and AGS bar templates. GTK templates become `Themegen` theme dirs on Framework.
+- `themegen/framework/`: Linux-only GTK, Qt, fuzzel, Niri, and Tatami templates. GTK templates become `Themegen` theme dirs on Framework.
 - `themegen/m5pro/`: macOS-only Equibop template.
 - `common/home-gui/themegen/default.nix`: Nix derivation builder and Home Manager installer for generated concrete files.
 - `pkgs/themegen/`: Rust CLI that extracts palette data and renders placeholders.

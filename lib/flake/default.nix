@@ -98,7 +98,6 @@ let
         // nixpkgs.lib.optionalAttrs isLinux {
           inherit (p)
             blocky-bin
-            framework-shell-state
             golem
             ;
         };

@@ -57,7 +57,7 @@ Leave these alone during a routine update, unless the user names one:
 | `ghostty-bin` | Personal fork; needs a new release build first. See `pkgs/ghostty-bin/README.md`. |
 | `nodejs-bin` | Security pin. See `pkgs/nodejs-bin/README.md` and `docs/tls-trust.md`. |
 | `playwright-cli` | npm package with `package-lock.json` and `npmDepsHash`. See `pkgs/playwright-cli/README.md`. |
-| `appearance-scheduler`, `framework-shell-state`, `themegen`, `sleepguard` | Local source with no upstream release. |
+| `appearance-scheduler`, `themegen`, `sleepguard` | Local source with no upstream release. |
 
 Do not update top-level flake inputs, and do not touch plaintext secrets.
 

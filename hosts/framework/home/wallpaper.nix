@@ -6,7 +6,6 @@
   themegenWallpapers,
   themegenStateDir,
   themegenTargets,
-  agsStylesFor,
   frameworkSetAppearance,
   ...
 }:
@@ -16,20 +15,14 @@ let
   cursorTheme = config.gtk.cursorTheme;
 
   # Everything one wallpaper needs at runtime: the themegen render plus
-  # framework-only derived files (AGS CSS, GTK theme directories).
+  # framework-only derived files (GTK theme directories).
   mkBundle =
     entry:
-    let
-      agsStyles = agsStylesFor entry.cache;
-    in
     pkgs.runCommand "framework-themegen-bundle-${entry.id}" { preferLocalBuild = true; } ''
       files="$out/files"
       mkdir -p "$files"
       cp -r ${entry.cache}/. "$files/"
       chmod -R u+w "$files"
-
-      mkdir -p "$files/.config/ags"
-      cp ${agsStyles}/style-light.css ${agsStyles}/style-dark.css "$files/.config/ags/"
 
       install_theme() {
         local name=$1
@@ -329,11 +322,6 @@ in
     pkgs.awww
     frameworkWallpaper
   ];
-
-  xdg.configFile = {
-    "ags/style-light.css".source = outOfStoreCurrent ".config/ags/style-light.css";
-    "ags/style-dark.css".source = outOfStoreCurrent ".config/ags/style-dark.css";
-  };
 
   xdg.dataFile = {
     "themes/Themegen".source = outOfStoreCurrent ".local/share/themes/Themegen";

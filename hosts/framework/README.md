@@ -6,9 +6,8 @@ NixOS laptop managed by `nixosConfigurations.framework`. The system imports
 `just switch`, `just boot`).
 
 - `configuration/` — active NixOS entrypoint, hardware, and `grub-theme.nix` (GRUB theme built from repo assets).
-- `home/` — GUI/Niri/AGS Home Manager modules.
+- `home/` — GUI/Niri/Tatami Home Manager modules.
 - `home/niri-config.kdl` — Niri compositor config installed through Home Manager.
-- `home/ags/` — AGS 3 / Astal GTK4 shell; see its README.
 
 ## Kernel
 
@@ -24,18 +23,6 @@ Configured in `configuration/default.nix` through `services.fprintd.enable` and
 packages so `fprintd-enroll` and related tools are available for enrollment and
 troubleshooting.
 
-## AGS shell
-
-`home/ags/` runs `framework-ags.service`, pinned through the upstream AGS flake
-with its matching Astal libraries. It provides per-monitor bars,
-StatusNotifier tray/GTK4 menus, calendar, and a control center. `state.ts`
-adapts the Rust backend (`pkgs/framework-shell-state/`, which emits UI-neutral
-JSON-line state patches and handles media keys), `control-center.tsx` owns the
-panel, and `app.tsx` owns monitor/window lifecycle and the bar. AGS owns
-notifications through AstalNotifd (`notifications.tsx`), with a D-Bus activation
-file pointing at `framework-ags.service` — there is no Mako. Theme files come
-from `themegen/framework/.config/ags/`.
-
 ## Tatami
 
 `home/gui.nix` enables `programs.tatami` from the `tatami` flake input. Its
@@ -44,6 +31,12 @@ writes `~/.config/niri/tatami.kdl`. `niri-config.kdl` includes that file last,
 so its `Mod+Space` (Launchpad), `Mod+A` (control center), `Mod+P` (external
 display), `Mod+T`, `Alt+G`, and `Alt+J` binds replace the earlier ones. fuzzel
 stays for `Alt+N`, `Alt+J`, and the clipboard menu.
+
+Tatami also draws the bar, the tray, and the notifications, and it handles the
+`XF86*` keys. A D-Bus activation file starts `tatami-core.service` for the first
+notification. `programs.tatami.settings` has the lock command and the pinned
+tray icons. The colors come from `themegen/framework/.config/tatami/`.
+`services.polkit-gnome` shows the password dialogs.
 
 The control center needs two settings in `configuration/default.nix`:
 `services.tlp.pd` for the power mode, and the Tailscale operator.
@@ -60,14 +53,14 @@ GTK/GNOME color-scheme scripts on sunrise/sunset transitions.
 
 `home/wallpaper.nix`. `host.nix` lists the set as `desktopWallpapers` (files
 under `assets/`, unique stems); `desktopWallpaper` stays the static regreet
-login background. Every wallpaper gets its own themegen render plus AGS CSS and
+login background. Every wallpaper gets its own themegen render plus
 `Themegen{,-dark}` GTK theme dirs at build time.
 
 The `framework-wallpaper` helper copies the chosen bundle to
 `~/.local/state/themegen/current`, which all themegen Home Manager links point
 at, then reloads apps (darkman appearance links, GTK name bounce, link nudges
 for med/Equibop dir watchers, kitty `SIGUSR1`, fish `themegen_generation`
-uvar, AGS restart, `awww img`). The darkman hook rotates to a random different
+uvar, Tatami color reload, `awww img`). The darkman hook rotates to a random different
 wallpaper only when the mode actually changes (sunrise/sunset or a manual
 toggle); logins and `just switch` keep the current one. `framework-wallpaper
 next` rotates manually. awww replaces swaybg. libadwaita apps pick up new colors

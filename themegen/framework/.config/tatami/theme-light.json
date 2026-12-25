@@ -1,0 +1,7 @@
+{
+  "surface": "{{color.light.surface_container_low}}",
+  "outline": "{{color.light.outline}}",
+  "text": "{{color.light.on_surface}}",
+  "primary": "{{color.light.primary}}",
+  "error": "{{color.light.error}}"
+}

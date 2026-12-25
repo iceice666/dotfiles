@@ -5,10 +5,6 @@
   unstablePkgs,
   inputs,
   avatarImage ? null,
-  agsReload,
-  mediaKey,
-  shellState,
-  shellStateConfig,
   ...
 }:
 
@@ -471,9 +467,8 @@ let
     '';
 
   installThemegenAppearance = mode: ''
-    mkdir -p "$HOME/.config/ags" "$HOME/.config/fuzzel" "$HOME/.config/niri" "$HOME/.config/qt5ct/colors" "$HOME/.config/qt6ct/colors"
-    ln -sfn "theme-${mode}.scss" "$HOME/.config/ags/theme.scss"
-    ln -sfn "style-${mode}.css" "$HOME/.config/ags/style.css"
+    mkdir -p "$HOME/.config/fuzzel" "$HOME/.config/niri" "$HOME/.config/qt5ct/colors" "$HOME/.config/qt6ct/colors" "$HOME/.config/tatami"
+    ln -sfn "theme-${mode}.json" "$HOME/.config/tatami/theme.json"
     ln -sfn "themegen-${mode}.ini" "$HOME/.config/fuzzel/fuzzel.ini"
     ln -sfn "theme-${mode}.kdl" "$HOME/.config/niri/theme.kdl"
     ln -sfn "themegen-${mode}.conf" "$HOME/.config/qt5ct/colors/themegen.conf"
@@ -507,7 +502,7 @@ let
       ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface cursor-size ${toString cursorThemeSize}
 
       ${pkgs.systemd}/bin/systemctl --user try-restart blueman-applet.service >/dev/null 2>&1 || true
-      ${agsReload}
+      ${lib.getExe config.programs.tatami.package} ctl reload-theme >/dev/null 2>&1 || true
     '';
 
   # framework-set-appearance <light|dark> [--refresh-gtk]
@@ -589,11 +584,8 @@ let
   niriConfig =
     builtins.replaceStrings
       [
-        "@mediaKey@"
         "@clipboardManager@"
         "@equibop@"
-        "@shellState@"
-        "@shellStateConfig@"
         "@ghostty@"
         "@grim@"
         "@nautilus@"
@@ -606,11 +598,8 @@ let
         "@browser@"
       ]
       [
-        (toString mediaKey)
         (toString clipboardManager)
         (lib.getExe pkgs.equibop-bin)
-        shellState
-        (toString shellStateConfig)
         "${openGhostty}/bin/open-niri-ghostty"
         "${pkgs.grim}/bin/grim"
         "${pkgs.nautilus}/bin/nautilus"
@@ -626,7 +615,6 @@ let
 in
 {
   imports = [
-    ./ags
     ./wallpaper.nix
     inputs.tatami.homeModules.default
   ];
@@ -665,12 +653,12 @@ in
       ConditionEnvironment = [ "WAYLAND_DISPLAY" ];
       PartOf = [ "graphical-session.target" ];
       After = [
-        "framework-ags.service"
+        "tatami-core.service"
         "niri.service"
         "graphical-session.target"
       ];
       Wants = [
-        "framework-ags.service"
+        "tatami-core.service"
         "graphical-session.target"
       ];
     };
@@ -865,10 +853,21 @@ in
     enable = true;
   };
 
-  programs.tatami.enable = true;
+  programs.tatami = {
+    enable = true;
+    settings = {
+      lock_command = [
+        "${lockScreen}"
+        "lock"
+        "--daemonize"
+      ];
+      tray_pinned = [ "Fcitx" ];
+    };
+  };
 
   services = {
     blueman-applet.enable = true;
+    polkit-gnome.enable = true;
     darkman = {
       enable = true;
       package = frameworkDarkman;
