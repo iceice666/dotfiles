@@ -200,10 +200,16 @@ in
     tailscale = {
       enable = true;
       openFirewall = true;
-      extraSetFlags = [ "--accept-dns=true" ];
+      extraSetFlags = [
+        "--accept-dns=true"
+        # Tatami changes the Tailscale state as this user.
+        "--operator=${username}"
+      ];
     };
     tlp = {
       enable = true;
+      # Tatami changes the power mode through this D-Bus service.
+      pd.enable = true;
       settings = {
         TLP_DEFAULT_MODE = "BAT";
         TLP_PERSISTENT_DEFAULT = 0;
