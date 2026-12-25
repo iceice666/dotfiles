@@ -5,6 +5,11 @@
 npm dependency hash fix the dependency graph. No browser download or npm install
 is required on deployed hosts. Registry update checks are disabled.
 
+The `overrides` entry in `package.json` moves the test-only `linkedom` dependency
+to `htmlparser2` 12, because `htmlparser2` 10 needs `domutils` 3, which has no fix
+for CVE-2026-145165, CVE-2026-145158 and CVE-2026-145168. Remove the override
+when `linkedom` itself depends on `htmlparser2` 11 or later.
+
 `common/home-base/browser.nix` is imported only by m5pro and Framework. It installs
 the CLI, the `playwright-browser` skill, and `~/.playwright/cli.config.json`.
 macOS uses the Nix-managed Helium app executable; Framework uses Nix Chromium

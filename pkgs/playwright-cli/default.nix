@@ -4,7 +4,7 @@ buildNpmPackage {
   pname = "playwright-cli";
   version = "0.1.22";
   src = ./.;
-  npmDepsHash = "sha256-sUzsPQJTkNQneJX/6AYM7o/aNosItVwolycWPUR5w98=";
+  npmDepsHash = "sha256-3Xs2UELZF1/YjA5OMIIGvKEdtSFcu9L3K2jvZYjnL2A=";
   dontNpmBuild = true;
   npmFlags = [ "--ignore-scripts" ];
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
