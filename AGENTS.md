@@ -45,6 +45,7 @@ just check                   # format, Justfile metadata, nix flake check --all-
 just theme / theme-preview   # local themegen cache / palette preview (inspection only)
 just update [input]          # e.g. just update nixpkgs
 just search <query> / just gc / just store-size
+just claude-memory-gc [apply]   # drop Claude memory of projects gone from ~/code
 just <lumo|worker>-build / -switch / -bootstrap / -upgrade [apply]
 just lumo-smoke
 just framework-iso / just framework-install-test

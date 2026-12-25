@@ -244,6 +244,11 @@ gc:
 store-size:
     du -sh /nix/store
 
+# Remove Claude memory of projects no longer under ~/code; dry run unless mode='apply'
+[group('claude')]
+claude-memory-gc mode='simulate':
+    {{ scripts }}/claude-memory-gc {{ mode }}
+
 # Build SleepGuard.app (Release) via xcodegen + xcodebuild
 [group('apps')]
 [macos]
