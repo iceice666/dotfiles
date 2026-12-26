@@ -411,7 +411,10 @@ let
       export XDG_RUNTIME_DIR="/run/user/$(${pkgs.coreutils}/bin/id -u)"
     fi
 
-    if ${pkgs.systemd}/bin/systemctl --user show-environment >/dev/null 2>&1; then
+    # A caller inside a session already has the correct display. The systemd user environment can
+    # belong to a different compositor.
+    if [ -z "''${WAYLAND_DISPLAY:-}" ] \
+      && ${pkgs.systemd}/bin/systemctl --user show-environment >/dev/null 2>&1; then
       while IFS='=' read -r name value; do
         case "$name" in
           WAYLAND_DISPLAY | XDG_RUNTIME_DIR | XDG_CURRENT_DESKTOP | XDG_SESSION_DESKTOP | XDG_SESSION_TYPE)
