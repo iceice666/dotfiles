@@ -865,6 +865,11 @@ in
         "--daemonize"
       ];
       bar_font = "Sarasa Mono TC";
+      # The same programs as `spawn-at-startup` in niri.
+      startup = [
+        [ (lib.getExe pkgs.helium-bin) ]
+        [ (lib.getExe pkgs.equibop-bin) ]
+      ];
     };
   };
 
@@ -892,8 +897,8 @@ in
         }
         {
           timeout = 600;
-          command = "${niriPkg}/bin/niri msg action power-off-monitors";
-          resumeCommand = "${niriPkg}/bin/niri msg action power-on-monitors";
+          # The next input turns them on again, in niri and in Tatami.
+          command = "${lib.getExe config.programs.tatami.package} ctl screens-off";
         }
         {
           timeout = 1200;

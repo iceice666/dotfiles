@@ -244,7 +244,10 @@ in
       wireplumber.enable = true;
     };
 
-    displayManager.sessionPackages = [ unstablePkgs.niri ];
+    displayManager.sessionPackages = [
+      unstablePkgs.niri
+      inputs.tatami.packages.${pkgs.stdenv.hostPlatform.system}.tatami
+    ];
     greetd = {
       enable = true;
       settings.default_session.user = "greeter";

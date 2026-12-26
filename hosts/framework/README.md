@@ -29,8 +29,8 @@ troubleshooting.
 Home Manager module runs `tatami-core.service` and `tatami-shell.service`, and
 writes `~/.config/niri/tatami.kdl`. `niri-config.kdl` includes that file last,
 so its `Mod+Space` (Launchpad), `Mod+A` (control center), `Mod+P` (external
-display), `Mod+T`, `Alt+G`, and `Alt+J` binds replace the earlier ones. fuzzel
-stays for `Alt+N`, `Alt+J`, and the clipboard menu.
+display), `Mod+T`, `Alt+G`, `Alt+J`, `Alt+N`, and `Mod+Shift+V` binds replace the
+earlier ones. The last three use fuzzel.
 
 Tatami also draws the bar, the tray, and the notifications, and it handles the
 `XF86*` keys. A D-Bus activation file starts `tatami-core.service` for the first
@@ -40,6 +40,11 @@ of the bar. The colors come from `themegen/framework/.config/tatami/`.
 
 The control center needs two settings in `configuration/default.nix`:
 `services.tlp.pd` for the power mode, and the Tailscale operator.
+
+The login screen has two sessions: Niri, and Tatami with its own compositor. Both
+use the same services, except that the compositor starts the core and the shell
+in a Tatami session. If Tatami has a problem, log out and select Niri. The log is
+in `journalctl -t tatami`.
 
 To update it, push to `github:iceice666/tatami`, then run `just update tatami`.
 
