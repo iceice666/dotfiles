@@ -58,6 +58,10 @@ let
           domain = lab.domains.learnharness;
           policy = "two_factor";
         }
+        {
+          domain = lab.domains.harness;
+          policy = "two_factor";
+        }
       ];
     };
 

@@ -27,6 +27,8 @@ let
     authelia = 18091;
     dynacat = 18075;
     learnharness = 18076;
+    harness = 18077;
+    harnessNodes = 18084;
     umami = 18078;
     forgejo = 18079;
     forgejoSsh = 2222;
@@ -51,6 +53,7 @@ rec {
     traefik = "traefik.${root}";
     home = "home.${root}";
     learnharness = "learn.${root}";
+    harness = "harness.${root}";
     npu = "npu.${root}";
     analytics = "analytics.${root}";
     forgejo = "git.${root}";
@@ -65,6 +68,7 @@ rec {
     traefik = "https://${domains.traefik}";
     home = "https://${domains.home}";
     learnharness = "https://${domains.learnharness}";
+    harness = "https://${domains.harness}";
     npu = "https://${domains.npu}";
     analytics = "https://${domains.analytics}";
     forgejo = "https://${domains.forgejo}";

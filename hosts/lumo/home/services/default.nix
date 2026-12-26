@@ -9,6 +9,7 @@
     ./edge
     ./forgejo-woodpecker.nix
     ./git-server.nix
+    ./harness.nix
     ./learnharness.nix
     ./logrotate.nix
     ./monitoring.nix

@@ -13,12 +13,12 @@ just lumo-upgrade [apply]    # APK layer (kernel, OpenSSH, Tailscale); dry run b
 ```
 
 Services (`home/services/`): Postgres, Valkey, git-server, Podman, Blocky,
-Prometheus, Dynacat, Umami, LearnHarness, the daily audit, and the edge stack (`edge/`: Traefik, Authelia, Cloudflare DDNS) moved
+Prometheus, Dynacat, Umami, LearnHarness, Harness, the daily audit, and the edge stack (`edge/`: Traefik, Authelia, Cloudflare DDNS) moved
 from the retired gateway Pi.
 
 ## Network exposure
 
-- Application backends (Dynacat, Umami, LearnHarness, Prometheus, Authelia) bind to loopback and are reached only through lumo's local Traefik.
+- Application backends (Dynacat, Umami, LearnHarness, Harness, Prometheus, Authelia) bind to loopback and are reached only through lumo's local Traefik.
 - The firewall (`edge/nftables.nix`, mirrored in `scripts/alpine-bootstrap`)
   accepts only SSH, Blocky DNS, and HTTP/HTTPS on `tailscale0`, and only DNS and
   HTTP/HTTPS from `podman*`.
@@ -95,6 +95,32 @@ dropped capabilities; `/var/lib/learnharness` holds data, the auth file and
 refuses non-IP, non-localhost `Host` names, so the env file lists the public
 domain in `LH_ALLOWED_HOSTS`. To upgrade, bump `version`, `hash` and,
 deliberately, the base-image digest.
+
+## Harness
+
+`harness.nix` runs the agent harness (private repository, flake input `harness`)
+at `https://harness.justaslime.dev` as the `harness` account. Workflows, records,
+paired computers and rules live in `/var/lib/harness`; back it up.
+
+- The page can start agents that run commands, so the host is private-client-only
+  and Authelia `two_factor`. The harness accepts `Remote-User` only together with
+  `X-Harness-Secret`, because every local process could write the header. Traefik
+  adds it from `proxySecret` in `sensitive/hosts/lumo/harness.yaml`; the same file
+  holds `opencodeApiKey`.
+- `/nodes` is the WebSocket for computers with projects. It skips Authelia: each
+  computer proves its own key, and is paired with a link that works once.
+- To add a computer, open "電腦與登入" on the page and run the three commands there
+  with `harness machine` in place of `bun run machine`. Framework has the user
+  service `harness-node`, which starts after pairing:
+  `systemctl --user start harness-node`.
+- A restart of the harness or of Traefik ends running jobs. Activation restarts
+  the harness only after a change, but Traefik on every switch, so do not switch
+  while a job runs on another computer.
+- If Authelia is down, use the loopback page: `ssh -L 18077:127.0.0.1:18077 lumo`,
+  then on lumo
+  `runuser -u harness -- env HOME=/var/lib/harness harness sign-in`.
+- Update with `just update harness`, then `just lumo-switch` and `just switch`. Both
+  computers need the same version.
 
 ## Forgejo and Woodpecker (offline)
 

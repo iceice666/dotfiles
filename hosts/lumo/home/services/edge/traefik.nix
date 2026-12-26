@@ -12,6 +12,7 @@ let
   traefikPackage = unstablePkgs.traefik;
 
   cfKeyPath = config.sops.secrets.cloudflare-traefik-key.path;
+  harnessSecretPath = config.sops.secrets.harness-proxy-secret.path;
 
   trustedProxyCidrs = [
     "127.0.0.1/32"
@@ -183,6 +184,11 @@ let
         ];
       };
 
+      # The harness trusts Remote-User only from a proxy that sends this secret.
+      # This file is in the Nix store, so Traefik's Go templating fills the
+      # value in from the environment of the wrapper below.
+      harness-secret.headers.customRequestHeaders.X-Harness-Secret = "{{ env \"HARNESS_PROXY_SECRET\" }}";
+
       redirect-to-https.redirectScheme = {
         scheme = "https";
         permanent = true;
@@ -348,6 +354,34 @@ let
             tls.certResolver = "letsencrypt";
           };
 
+          harness-http = {
+            rule = mkPrivateHostRule lab.domains.harness;
+            entryPoints = [ "web" ];
+            middlewares = [ "redirect-to-https@file" ];
+            service = "noop@internal";
+          };
+
+          harness = {
+            rule = mkPrivateHostRule lab.domains.harness;
+            entryPoints = [ "websecure" ];
+            middlewares = [
+              "authelia@file"
+              "harness-secret@file"
+            ];
+            service = "harness";
+            tls.certResolver = "letsencrypt";
+          };
+
+          # Computers with projects connect here. They cannot sign in to
+          # Authelia; the harness checks a key of each computer instead.
+          harness-nodes = {
+            rule = mkPrivateHostPathRule lab.domains.harness "Path(`/nodes`)";
+            entryPoints = [ "websecure" ];
+            priority = 1000;
+            service = "harness-nodes";
+            tls.certResolver = "letsencrypt";
+          };
+
           printer-http = {
             rule = mkLanHostRule lab.domains.printer;
             entryPoints = [ "web" ];
@@ -407,6 +441,12 @@ let
           learnharness.loadBalancer.servers = [
             { url = "http://127.0.0.1:${toString lab.ports.learnharness}"; }
           ];
+          harness.loadBalancer.servers = [
+            { url = "http://127.0.0.1:${toString lab.ports.harness}"; }
+          ];
+          harness-nodes.loadBalancer.servers = [
+            { url = "http://127.0.0.1:${toString lab.ports.harnessNodes}"; }
+          ];
           printer.loadBalancer.servers = [ { url = "http://${printerAddress}"; } ];
           printer-webcam.loadBalancer.servers = [ { url = "http://${printerAddress}:8080"; } ];
         };
@@ -434,6 +474,9 @@ let
     fi
     export CF_DNS_API_TOKEN="$token"
     export CLOUDFLARE_DNS_API_TOKEN="$token"
+    # Without it the harness refuses every request; the other routes still work.
+    HARNESS_PROXY_SECRET="$(tr -d '\r\n' < '${harnessSecretPath}')"
+    export HARNESS_PROXY_SECRET
     exec ${pkgs.util-linux}/bin/setpriv \
       --reuid traefik --regid traefik --init-groups \
       --bounding-set -all,+net_bind_service \
