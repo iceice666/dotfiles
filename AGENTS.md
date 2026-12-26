@@ -87,7 +87,7 @@ runs GTK/GNOME color-scheme scripts on sunrise/sunset transitions.
 
 Framework wallpaper rotation lives in `hosts/framework/home/wallpaper.nix`.
 `host.nix` lists the set as `desktopWallpapers` (files under `assets/`, unique
-stems); `desktopWallpaper` stays the static regreet login background. Every
+stems); `desktopWallpaper` is the source of the static themegen render. Every
 wallpaper gets its own themegen render plus `Themegen{,-dark}` GTK
 theme dirs at build time. The `framework-wallpaper` helper copies the chosen
 bundle to `~/.local/state/themegen/current`, which all themegen Home Manager

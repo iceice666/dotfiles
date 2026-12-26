@@ -6,7 +6,6 @@
   username,
   homeDirectory,
   dotfiles,
-  desktopWallpaper,
   unstablePkgs,
   ...
 }:
@@ -78,6 +77,7 @@ let
 in
 {
   imports = [
+    inputs.tatami.nixosModules.default
     ./grub-theme.nix
     ./hardware-configuration.nix
   ];
@@ -244,14 +244,7 @@ in
       wireplumber.enable = true;
     };
 
-    displayManager.sessionPackages = [
-      unstablePkgs.niri
-      inputs.tatami.packages.${pkgs.stdenv.hostPlatform.system}.tatami
-    ];
-    greetd = {
-      enable = true;
-      settings.default_session.user = "greeter";
-    };
+    displayManager.sessionPackages = [ unstablePkgs.niri ];
   };
 
   security = {
@@ -270,68 +263,10 @@ in
   programs = {
     nix-ld.enable = true;
     dconf.enable = true;
-    regreet = {
+    # The session, the lock screen, and the login screen with greetd.
+    tatami = {
       enable = true;
-      cageArgs = [
-        "-s"
-        "-m"
-        "last"
-      ];
-      settings = {
-        background = {
-          path = toString desktopWallpaper;
-          fit = "Cover";
-        };
-        GTK = {
-          application_prefer_dark_theme = true;
-          cursor_blink = true;
-        };
-        commands = {
-          reboot = [
-            "systemctl"
-            "reboot"
-          ];
-          poweroff = [
-            "systemctl"
-            "poweroff"
-          ];
-        };
-        appearance.greeting_msg = username;
-        widget.clock = {
-          format = "%a %H:%M";
-          resolution = "500ms";
-          label_width = 150;
-        };
-      };
-      extraCss = ''
-        window {
-          background: transparent;
-        }
-
-        box,
-        grid {
-          border-radius: 16px;
-        }
-
-        entry,
-        button,
-        combobox,
-        menubutton {
-          border-radius: 10px;
-        }
-
-        entry {
-          background-color: rgba(23, 23, 23, 0.54);
-          border-color: rgba(255, 214, 224, 0.32);
-          color: #f8fafc;
-        }
-
-        entry:focus {
-          background-color: rgba(23, 23, 23, 0.74);
-          border-color: rgba(255, 214, 224, 0.86);
-          box-shadow: 0 0 28px rgba(255, 214, 224, 0.34);
-        }
-      '';
+      login.enable = true;
     };
   };
 
@@ -349,9 +284,7 @@ in
     with pkgs;
     [
       git
-      cage
       fprintd
-      regreet
       networkmanagerapplet
     ]
     ++ [ unstablePkgs.just ];

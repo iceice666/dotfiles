@@ -26,7 +26,7 @@
   };
 
   extraSpecialArgs = {
-    # Static login-screen (regreet) wallpaper.
+    # The wallpaper for the static themegen render.
     desktopWallpaper = dotfiles + /assets/mzen.png;
     # Desktop rotation set: darkman picks a random one at sunrise/sunset.
     desktopWallpapers = map (name: dotfiles + "/assets/${name}") [

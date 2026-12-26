@@ -38,11 +38,6 @@
       flake = false;
     };
 
-    reimu-on-starlit-water = {
-      url = "github:iceice666/reimu_on_starlit_water";
-      flake = false;
-    };
-
     tatami = {
       url = "github:iceice666/tatami";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

@@ -41,10 +41,15 @@ of the bar. The colors come from `themegen/framework/.config/tatami/`.
 The control center needs two settings in `configuration/default.nix`:
 `services.tlp.pd` for the power mode, and the Tailscale operator.
 
+The NixOS module of Tatami adds the lock screen and the login screen. greetd
+starts `tatami login`. `Mod+Alt+L` and swayidle start `tatami lock`, also in
+Niri. Both use the bundled picture, not the wallpaper.
+
 The login screen has two sessions: Niri, and Tatami with its own compositor. Both
 use the same services, except that the compositor starts the core and the shell
 in a Tatami session. If Tatami has a problem, log out and select Niri. The log is
-in `journalctl -t tatami`.
+in `journalctl -t tatami`. If the login screen does not work, press `Ctrl+Alt+F2`
+and log in there; its log is in `journalctl -u greetd`.
 
 To update it, push to `github:iceice666/tatami`, then run `just update tatami`.
 
@@ -57,8 +62,8 @@ GTK/GNOME color-scheme scripts on sunrise/sunset transitions.
 ## Wallpaper rotation
 
 `home/wallpaper.nix`. `host.nix` lists the set as `desktopWallpapers` (files
-under `assets/`, unique stems); `desktopWallpaper` stays the static regreet
-login background. Every wallpaper gets its own themegen render plus
+under `assets/`, unique stems); `desktopWallpaper` is the source of the static
+themegen render. Every wallpaper gets its own themegen render plus
 `Themegen{,-dark}` GTK theme dirs at build time.
 
 The `framework-wallpaper` helper copies the chosen bundle to

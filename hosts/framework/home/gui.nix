@@ -424,7 +424,7 @@ let
       done < <(${pkgs.systemd}/bin/systemctl --user show-environment)
     fi
 
-    exec ${lib.getExe pkgs.reimu-on-starlit-water} "$@"
+    exec ${lib.getExe config.programs.tatami.package} "$@"
   '';
 
   frameworkPortalEnv = {

@@ -12,7 +12,7 @@ let
     ;
 
   overlay = import ./overlays {
-    inherit inputs nixpkgs-unstable dotfiles;
+    inherit inputs dotfiles;
   };
 
   pkgsLib = import ./pkgs.nix {

@@ -218,22 +218,6 @@
         "type": "github"
       }
     },
-    "reimu-on-starlit-water": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791467523,
-        "narHash": "sha256-pzi9BwVFrd3gNMh5fOrqEHKp5HqHNLvzQlM5RiBMZkk=",
-        "owner": "iceice666",
-        "repo": "reimu_on_starlit_water",
-        "rev": "30f3327ee4f225bb5657ef1caf62f3eb371d94f3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "iceice666",
-        "repo": "reimu_on_starlit_water",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "deploy-rs": "deploy-rs",
@@ -244,7 +228,6 @@
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "reimu-on-starlit-water": "reimu-on-starlit-water",
         "sops-nix": "sops-nix",
         "tatami": "tatami",
         "treefmt-nix": "treefmt-nix"
@@ -308,11 +291,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798293626,
-        "narHash": "sha256-UtMx5YFzlJO5dFnVI0pAv01f6vE40kNQAg9gaWlM8PU=",
+        "lastModified": 1798299499,
+        "narHash": "sha256-4GVMRcWEYdjuQeSZkIv5I8MWJyKMADPZkChaiPMx8pQ=",
         "owner": "iceice666",
         "repo": "tatami",
-        "rev": "5a4b2f36544537934f05eff10b1283be9d2e7704",
+        "rev": "1913e09f1e065e6d3b40e6770c1159e97aa5d1ba",
         "type": "github"
       },
       "original": {
