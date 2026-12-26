@@ -47,7 +47,7 @@ Shared module injection:
 - `nixpkgs` tracks `nixos-26.05`; `nix-darwin` and `home-manager` follow the matching 26.05 branches.
 - `nixpkgs-unstable` is used through `unstablePkgsFor` and for specific packages.
 - `ghostty` is pinned to a commit of the `iceice666/ghostty` fork (vertical tabs); see `pkgs/ghostty-bin/README.md`.
-- `niri-scratchpad-helper` and `reimu-on-starlit-water` are non-flake sources built by `overlays/linux-gui.nix`.
+- `niri-scratchpad-helper`, `reimu-on-starlit-water` and `harness` are non-flake sources built by `overlays/linux-gui.nix`. `harness` is a private repository fetched over SSH.
 
 ## Outputs
 
@@ -71,7 +71,7 @@ Shared module injection:
 - `lix.nix` — inherits `nix-eval-jobs`, `nix-fast-build`, `nixpkgs-review` from `pkgs.lixPackageSets.stable`.
 - `nodejs.nix` — temporary official Node.js binary pins through `pkgs/nodejs-bin` (24.x for the CLI and Playwright, 22.x for consumers such as Bitwarden). Remove once both locked package sets provide equivalent fixes; keep `scripts/tests/test-nodejs-security.mjs`. See `docs/tls-trust.md` and `pkgs/nodejs-bin/README.md`.
 - `binaries.nix` — repo packages under `pkgs/`.
-- `linux-gui.nix` — Linux-only packages (`niri-scratchpad-helper`, `reimu-on-starlit-water`). Attributes are omitted, not thrown, on non-Linux.
+- `linux-gui.nix` — Linux-only packages (`harness`, `niri-scratchpad-helper`, `reimu-on-starlit-water`). Attributes are omitted, not thrown, on non-Linux.
 - `global-patches.nix` — the filtered `dotfiles-cacert` bundle, the temporary stable Bun pin (see `docs/tls-trust.md`), and the `direnv` build fix (strips `-linkmode=external`).
 - an inline `ghostty` selection: the fork's flake package on Linux, `pkgs/ghostty-bin` on Darwin.
 

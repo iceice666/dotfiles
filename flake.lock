@@ -78,6 +78,22 @@
         "type": "github"
       }
     },
+    "harness": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798296069,
+        "narHash": "sha256-zehLKHzLjIxcFWlC7dFajjhKrBN1XeYjwptpCFbB05U=",
+        "ref": "refs/heads/main",
+        "rev": "81f0798df09f28e3d1db1f1b6747da029178e707",
+        "revCount": 17,
+        "type": "git",
+        "url": "ssh://git@github.com/mozufu/harness.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/mozufu/harness.git"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -222,6 +238,7 @@
       "inputs": {
         "deploy-rs": "deploy-rs",
         "ghostty": "ghostty",
+        "harness": "harness",
         "home-manager": "home-manager_2",
         "niri-scratchpad-helper": "niri-scratchpad-helper",
         "nix-darwin": "nix-darwin",

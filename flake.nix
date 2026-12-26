@@ -48,6 +48,12 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    # Private repository: evaluation needs an SSH key with access to it.
+    harness = {
+      url = "git+ssh://git@github.com/mozufu/harness.git";
+      flake = false;
+    };
+
   };
 
   outputs =
