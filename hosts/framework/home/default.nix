@@ -20,6 +20,7 @@ in
   imports = [
     (dotfiles + /common/home-base/browser.nix)
     ./gui.nix
+    ./harness-node.nix
   ];
 
   _module.args = {
