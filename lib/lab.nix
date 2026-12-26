@@ -28,8 +28,6 @@ let
     dynacat = 18075;
     learnharness = 18076;
     umami = 18078;
-    golem = 18084;
-    golemTools = 18085;
     forgejo = 18079;
     forgejoSsh = 2222;
     woodpecker = 18080;
@@ -53,7 +51,6 @@ rec {
     traefik = "traefik.${root}";
     home = "home.${root}";
     learnharness = "learn.${root}";
-    golem = "golem.${root}";
     npu = "npu.${root}";
     analytics = "analytics.${root}";
     forgejo = "git.${root}";
@@ -68,7 +65,6 @@ rec {
     traefik = "https://${domains.traefik}";
     home = "https://${domains.home}";
     learnharness = "https://${domains.learnharness}";
-    golem = "https://${domains.golem}";
     npu = "https://${domains.npu}";
     analytics = "https://${domains.analytics}";
     forgejo = "https://${domains.forgejo}";

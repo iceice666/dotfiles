@@ -41,7 +41,6 @@
     lumo-dynacat
     lumo-umami
     lumo-learnharness
-    lumo-golem
     lumo-forgejo
     lumo-forgejo-bootstrap
     lumo-woodpecker-server
