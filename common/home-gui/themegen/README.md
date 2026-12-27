@@ -25,7 +25,7 @@ Copies (not store links) are deliberate: kitty only re-reads `*.auto.conf` when 
 | App | Reload |
 | --- | --- |
 | niri | watches included `theme.kdl`; automatic |
-| starship, fuzzel | read config on every prompt/launch |
+| starship | reads config on every prompt |
 | med, Equibop | watch their theme directory; the helper atomically re-creates each link to fire an event |
 | qt5ct/qt6ct | watch the config dir; darkman's `qt*ct.conf` relink triggers it |
 | kitty | `SIGUSR1` |
@@ -52,7 +52,7 @@ The darkman hooks rotate on real mode changes only; `framework-wallpaper next` r
   notarized, so Gatekeeper may require explicit approval on first launch.
   See [the fork](https://github.com/iceice666/ghostty) and
   [the pinned release](https://github.com/iceice666/ghostty/releases/tag/fork-3869d3a8a973).
-- `themegen/framework/`: Linux-only GTK, Qt, fuzzel, Niri, and Tatami templates. GTK templates become `Themegen` theme dirs on Framework.
+- `themegen/framework/`: Linux-only GTK, Qt, Niri, and Tatami templates. GTK templates become `Themegen` theme dirs on Framework.
 - `themegen/m5pro/`: macOS-only Equibop template.
 - `common/home-gui/themegen/default.nix`: Nix derivation builder and Home Manager installer for generated concrete files.
 - `pkgs/themegen/`: Rust CLI that extracts palette data and renders placeholders.

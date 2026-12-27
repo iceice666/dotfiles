@@ -28,9 +28,10 @@ troubleshooting.
 `home/gui.nix` enables `programs.tatami` from the `tatami` flake input. Its
 Home Manager module runs `tatami-core.service` and `tatami-shell.service`, and
 writes `~/.config/niri/tatami.kdl`. `niri-config.kdl` includes that file last,
-so its `Mod+Space` (Launchpad), `Mod+A` (control center), `Mod+P` (external
-display), `Mod+T`, `Alt+G`, `Alt+J`, `Alt+N`, and `Mod+Shift+V` binds replace the
-earlier ones. `Alt+J` and `Alt+N` use fuzzel.
+so its `Mod+Space` (launcher), `Mod+A` (control center), `Mod+P` (external
+display), `Mod+T`, and `Alt+G` binds replace the earlier ones. The binds for
+`Alt+J` (just recipes), `Alt+N` (name of the workspace), and `Mod+Shift+V`
+(clipboard) are only in that file.
 
 Tatami also draws the bar, the tray, and the notifications, and it handles the
 `XF86*` keys. A D-Bus activation file starts `tatami-core.service` for the first

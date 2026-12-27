@@ -113,9 +113,7 @@ binds {
     Mod+Ctrl+U hotkey-overlay-title="Move column to workspace down" { move-column-to-workspace-down; }
     Mod+Ctrl+I hotkey-overlay-title="Move column to workspace up" { move-column-to-workspace-up; }
 
-    Alt+N hotkey-overlay-title="Rename workspace" { spawn "@renameWorkspace@"; }
     Alt+G hotkey-overlay-title="Toggle lazygit" { spawn "@toggleLazygit@"; }
-    Alt+J hotkey-overlay-title="Run just recipe" { spawn "@runJustRecipe@"; }
 
     Mod+BracketLeft hotkey-overlay-title="Consume or expel window left" { consume-or-expel-window-left; }
     Mod+BracketRight hotkey-overlay-title="Consume or expel window right" { consume-or-expel-window-right; }
@@ -134,8 +132,6 @@ binds {
 
     Mod+Minus hotkey-overlay-title="Shrink column width" { set-column-width "-10%"; }
     Mod+Equal hotkey-overlay-title="Grow column width" { set-column-width "+10%"; }
-
-    Mod+Shift+V hotkey-overlay-title="Open clipboard manager" { spawn "@clipboardManager@"; }
 
     Mod+F hotkey-overlay-title="Toggle window floating" { toggle-window-floating; }
     Mod+Shift+F hotkey-overlay-title="Focus floating or tiling" { switch-focus-between-floating-and-tiling; }

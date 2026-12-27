@@ -144,24 +144,6 @@ let
     exec ${pkgs.systemd}/bin/systemctl --no-block suspend-then-hibernate
   '';
 
-  renameWorkspace = pkgs.writeShellScript "rename-niri-workspace" ''
-    current_name="$(
-        ${niriPkg}/bin/niri msg -j workspaces 2>/dev/null \
-        | ${pkgs.jq}/bin/jq -r 'first(.[]? | select(.is_focused // .focused // false) | .name // empty) // empty'
-    )"
-
-    name="$(
-      printf '%s\n' "$current_name" \
-        | ${pkgs.fuzzel}/bin/fuzzel --dmenu --prompt "Workspace name: "
-    )" || exit 0
-
-    if [ -n "$name" ]; then
-      ${niriPkg}/bin/niri msg action set-workspace-name "$name"
-    else
-      ${niriPkg}/bin/niri msg action unset-workspace-name
-    fi
-  '';
-
   workspacePathFromFocusedWorkspace = ''
     workspace_json="$(niri msg -j workspaces 2>/dev/null || printf '[]')"
     workspace_name="$(
@@ -335,75 +317,6 @@ let
     '';
   };
 
-  runJustRecipe = pkgs.writeShellApplication {
-    name = "run-niri-just-recipe";
-    runtimeInputs = [
-      pkgs.coreutils
-      pkgs.fuzzel
-      pkgs.ghostty
-      pkgs.jq
-      unstablePkgs.just
-      niriPkg
-    ];
-    text = ''
-      ${workspacePathFromFocusedWorkspace}
-
-      justfile_json="$(
-        cd "$workspace_path" && just --dump --dump-format json 2>/dev/null
-      )" || exit 0
-
-      justfile="$(
-        jq -r '.source // empty' <<< "$justfile_json"
-      )"
-      [ -n "$justfile" ] || exit 0
-      [ -f "$justfile" ] || exit 0
-
-      just_dir="$(dirname "$justfile")"
-      recipe_order="$(
-        just --justfile "$justfile" --working-directory "$just_dir" --summary --unsorted 2>/dev/null
-      )" || exit 0
-      [ -n "$recipe_order" ] || exit 0
-
-      recipes="$(
-        jq -r --arg recipe_order "$recipe_order" '
-          ($recipe_order | split(" ") | map(select(length > 0)))[] as $recipe_name
-          | (.recipes[$recipe_name] // empty) as $recipe
-          | select($recipe.private | not)
-          | "\($recipe.namepath // $recipe_name)\t\($recipe.doc // "")"
-        ' <<< "$justfile_json"
-      )" || exit 0
-      [ -n "$recipes" ] || exit 0
-
-      selection="$(
-        printf '%s\n' "$recipes" \
-          | fuzzel --dmenu --no-sort --prompt "Just: "
-      )" || exit 0
-
-      [ -n "$selection" ] || exit 0
-      recipe="''${selection%%$'\t'*}"
-      [ -n "$recipe" ] || exit 0
-
-      exec ghostty \
-        --gtk-single-instance=false \
-        "--title=just $recipe: $just_dir" \
-        "--working-directory=$just_dir" \
-        -e just --justfile "$justfile" --working-directory "$just_dir" "$recipe"
-    '';
-  };
-
-  clipboardManager = pkgs.writeShellScript "framework-clipboard-manager" ''
-    selection="$(
-      ${pkgs.cliphist}/bin/cliphist list \
-        | ${pkgs.fuzzel}/bin/fuzzel --dmenu --prompt "Clipboard: "
-    )" || exit 0
-
-    [ -n "$selection" ] || exit 0
-
-    printf '%s' "$selection" \
-      | ${pkgs.cliphist}/bin/cliphist decode \
-      | ${pkgs.wl-clipboard}/bin/wl-copy
-  '';
-
   lockScreen = pkgs.writeShellScript "framework-lock-screen" ''
     ${frameworkGraphicsEnv}
 
@@ -470,9 +383,8 @@ let
     '';
 
   installThemegenAppearance = mode: ''
-    mkdir -p "$HOME/.config/fuzzel" "$HOME/.config/niri" "$HOME/.config/qt5ct/colors" "$HOME/.config/qt6ct/colors" "$HOME/.config/tatami"
+    mkdir -p "$HOME/.config/niri" "$HOME/.config/qt5ct/colors" "$HOME/.config/qt6ct/colors" "$HOME/.config/tatami"
     ln -sfn "theme-${mode}.json" "$HOME/.config/tatami/theme.json"
-    ln -sfn "themegen-${mode}.ini" "$HOME/.config/fuzzel/fuzzel.ini"
     ln -sfn "theme-${mode}.kdl" "$HOME/.config/niri/theme.kdl"
     ln -sfn "themegen-${mode}.conf" "$HOME/.config/qt5ct/colors/themegen.conf"
     ln -sfn "themegen-${mode}.conf" "$HOME/.config/qt6ct/colors/themegen.conf"
@@ -587,13 +499,10 @@ let
   niriConfig =
     builtins.replaceStrings
       [
-        "@clipboardManager@"
         "@equibop@"
         "@ghostty@"
         "@grim@"
         "@nautilus@"
-        "@renameWorkspace@"
-        "@runJustRecipe@"
         "@toggleLazygit@"
         "@slurp@"
         "@lockScreen@"
@@ -601,13 +510,10 @@ let
         "@browser@"
       ]
       [
-        (toString clipboardManager)
         (lib.getExe pkgs.equibop-bin)
         "${openGhostty}/bin/open-niri-ghostty"
         "${pkgs.grim}/bin/grim"
         "${pkgs.nautilus}/bin/nautilus"
-        (toString renameWorkspace)
-        "${runJustRecipe}/bin/run-niri-just-recipe"
         "${toggleLazygit}/bin/toggle-niri-lazygit"
         "${pkgs.slurp}/bin/slurp"
         "${lockScreen}"
@@ -850,10 +756,6 @@ in
       mode = "light";
       version = "6";
     };
-  };
-
-  programs.fuzzel = {
-    enable = true;
   };
 
   programs.tatami = {
