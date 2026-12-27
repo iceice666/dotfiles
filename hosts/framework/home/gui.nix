@@ -875,7 +875,6 @@ in
 
   services = {
     blueman-applet.enable = true;
-    polkit-gnome.enable = true;
     darkman = {
       enable = true;
       package = frameworkDarkman;

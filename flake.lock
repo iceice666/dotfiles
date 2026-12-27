@@ -291,11 +291,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798347156,
-        "narHash": "sha256-ZpvYekcHyr8FnD2NNnR5njU4DatFDkfcrbrEV+v4E0k=",
+        "lastModified": 1798354359,
+        "narHash": "sha256-4Xq3Ho6b38ScYhqOYdAc1Gr5AdS88sxjXGxqR9ep5aI=",
         "owner": "iceice666",
         "repo": "tatami",
-        "rev": "70233f3cfc6ea27ff089671164cc2dc6ad6e27fa",
+        "rev": "9b785d7fea3154984c7f52dc217fbe12b663bd51",
         "type": "github"
       },
       "original": {

@@ -30,13 +30,14 @@ Home Manager module runs `tatami-core.service` and `tatami-shell.service`, and
 writes `~/.config/niri/tatami.kdl`. `niri-config.kdl` includes that file last,
 so its `Mod+Space` (Launchpad), `Mod+A` (control center), `Mod+P` (external
 display), `Mod+T`, `Alt+G`, `Alt+J`, `Alt+N`, and `Mod+Shift+V` binds replace the
-earlier ones. The last three use fuzzel.
+earlier ones. `Alt+J` and `Alt+N` use fuzzel.
 
 Tatami also draws the bar, the tray, and the notifications, and it handles the
 `XF86*` keys. A D-Bus activation file starts `tatami-core.service` for the first
 notification. `programs.tatami.settings` has the lock command and the font
 of the bar. The colors come from `themegen/framework/.config/tatami/`.
-`services.polkit-gnome` shows the password dialogs.
+Tatami also shows the password dialogs of polkit, so do not enable a different
+polkit agent.
 
 The control center needs two settings in `configuration/default.nix`:
 `services.tlp.pd` for the power mode, and the Tailscale operator.
