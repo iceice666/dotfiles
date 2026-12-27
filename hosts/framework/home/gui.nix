@@ -343,8 +343,6 @@ let
   frameworkPortalEnv = {
     XDG_DATA_DIRS = "${config.home.profileDirectory}/share:/nix/var/nix/profiles/default/share:/usr/local/share:/usr/share";
     NIX_XDG_DESKTOP_PORTAL_DIR = "${config.home.profileDirectory}/share/xdg-desktop-portal/portals";
-    XDG_CURRENT_DESKTOP = "niri";
-    XDG_SESSION_DESKTOP = "niri";
     XDG_SESSION_TYPE = "wayland";
   };
 
@@ -353,9 +351,7 @@ let
     "NIX_XDG_DESKTOP_PORTAL_DIR"
     "QT_PLUGIN_PATH"
     "SDL_IM_MODULE"
-    "XDG_CURRENT_DESKTOP"
     "XDG_DATA_DIRS"
-    "XDG_SESSION_DESKTOP"
     "XDG_SESSION_TYPE"
     "XMODIFIERS"
   ];
@@ -659,8 +655,7 @@ in
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     QT_QPA_PLATFORM = "wayland;xcb";
-    XDG_CURRENT_DESKTOP = "niri";
-    XDG_SESSION_DESKTOP = "niri";
+    # The login screen and the compositor set XDG_CURRENT_DESKTOP and XDG_SESSION_DESKTOP.
     XDG_SESSION_TYPE = "wayland";
   };
 
@@ -678,8 +673,6 @@ in
         if ${pkgs.systemd}/bin/systemctl --user show-environment >/dev/null 2>&1; then
           export XDG_DATA_DIRS=${lib.escapeShellArg frameworkPortalEnv.XDG_DATA_DIRS}
           export NIX_XDG_DESKTOP_PORTAL_DIR=${lib.escapeShellArg frameworkPortalEnv.NIX_XDG_DESKTOP_PORTAL_DIR}
-          export XDG_CURRENT_DESKTOP=${lib.escapeShellArg frameworkPortalEnv.XDG_CURRENT_DESKTOP}
-          export XDG_SESSION_DESKTOP=${lib.escapeShellArg frameworkPortalEnv.XDG_SESSION_DESKTOP}
           export XDG_SESSION_TYPE=${lib.escapeShellArg frameworkPortalEnv.XDG_SESSION_TYPE}
 
           ${pkgs.systemd}/bin/systemctl --user import-environment ${frameworkSessionEnvironmentList}
