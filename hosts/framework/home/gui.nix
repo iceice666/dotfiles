@@ -771,6 +771,23 @@ in
         [ (lib.getExe pkgs.helium-bin) ]
         [ (lib.getExe pkgs.equibop-bin) ]
       ];
+      # The core of Tatami does these steps, in niri and in Tatami.
+      idle = [
+        {
+          after = 300;
+          run = "lock";
+        }
+        {
+          # The next input turns the screens on again.
+          after = 600;
+          run = "screens-off";
+        }
+        {
+          after = 1200;
+          run.command = [ "${suspendThenHibernateOnBattery}" ];
+        }
+      ];
+      lock_before_sleep = true;
     };
   };
 
@@ -787,25 +804,5 @@ in
       };
     };
     gnome-keyring.enable = true;
-
-    swayidle = {
-      enable = true;
-      timeouts = [
-        {
-          timeout = 300;
-          command = "${lockScreen} lock --daemonize";
-        }
-        {
-          timeout = 600;
-          # The next input turns them on again, in niri and in Tatami.
-          command = "${lib.getExe config.programs.tatami.package} ctl screens-off";
-        }
-        {
-          timeout = 1200;
-          command = "${suspendThenHibernateOnBattery}";
-        }
-      ];
-      events.before-sleep = "${lockScreen} lock --daemonize";
-    };
   };
 }
