@@ -217,13 +217,18 @@ let
         fi
         image=$(readlink -f "$current/.themegen/wallpaper")
         for _ in $(seq "$tries"); do
+          # The Tatami compositor draws the wallpaper itself. Under niri this
+          # fails, and awww draws it.
+          if ${lib.getExe config.programs.tatami.package} ctl wallpaper "$image" >/dev/null 2>&1; then
+            return 0
+          fi
           if awww query >/dev/null 2>&1; then
             awww img --transition-type fade --transition-duration 2 "$image"
             return 0
           fi
           sleep 0.2
         done
-        echo "framework-wallpaper: awww-daemon is not reachable" >&2
+        echo "framework-wallpaper: neither Tatami nor awww-daemon is reachable" >&2
       }
 
       apply() {
@@ -336,7 +341,11 @@ in
   systemd.user.services.awww-daemon = {
     Unit = {
       Description = "awww wallpaper daemon";
-      ConditionEnvironment = [ "WAYLAND_DISPLAY" ];
+      # Its surface would hide the wallpaper that Tatami draws.
+      ConditionEnvironment = [
+        "WAYLAND_DISPLAY"
+        "!XDG_CURRENT_DESKTOP=tatami"
+      ];
       PartOf = [ "graphical-session.target" ];
       After = [
         "niri.service"
@@ -357,6 +366,15 @@ in
       WantedBy = [ "graphical-session.target" ];
     };
   };
+
+  # awww-daemon shows the wallpaper when it starts. It does not run in a Tatami
+  # session, so the session asks for the wallpaper itself.
+  programs.tatami.settings.startup = [
+    [
+      "${frameworkWallpaper}/bin/framework-wallpaper"
+      "show"
+    ]
+  ];
 
   services.darkman = {
     darkModeScripts.themegen = "${frameworkWallpaper}/bin/framework-wallpaper darkman dark";
