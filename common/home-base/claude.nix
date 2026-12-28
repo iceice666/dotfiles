@@ -11,28 +11,54 @@ let
   # settings.json in place, and edits to dotfiles are reflected immediately.
   dotfilesHome = "${config.home.homeDirectory}/dotfiles/common/home-base/claude";
 
+  # The team directory is selected with CLAUDE_CONFIG_DIR. Login, history, and
+  # MCP servers stay separate in each directory's own unmanaged state.
+  teamDir = ".claude-team";
+  configDirs = [
+    ".claude"
+    teamDir
+  ];
+
   managedFiles = [
     "settings.json"
     "statusline.sh"
   ];
 
-  mkClaudeFile = file: {
-    name = ".claude/${file}";
+  mkConfigDir =
+    dir:
+    map (file: {
+      name = "${dir}/${file}";
+      value = {
+        source = config.lib.file.mkOutOfStoreSymlink "${dotfilesHome}/${file}";
+        force = true;
+      };
+    }) managedFiles
+    ++ [
+      {
+        name = "${dir}/CLAUDE.md";
+        value = {
+          source = ./agent-instructions.md;
+          force = true;
+        };
+      }
+    ];
+
+  # agent-skills.nix and browser.nix already link these into ~/.claude/skills.
+  mkTeamSkill = skill: {
+    name = "${teamDir}/skills/${skill}";
     value = {
-      source = config.lib.file.mkOutOfStoreSymlink "${dotfilesHome}/${file}";
+      source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.skills/${skill}";
       force = true;
     };
   };
+  teamSkills = builtins.attrNames (builtins.readDir ./agent-skills/skills);
 in
 {
   home.packages = [ pkgs.claude-code-bin ];
 
-  home.file = builtins.listToAttrs (map mkClaudeFile managedFiles) // {
-    ".claude/CLAUDE.md" = {
-      source = ./agent-instructions.md;
-      force = true;
-    };
-  };
+  home.file = builtins.listToAttrs (
+    lib.concatMap mkConfigDir configDirs ++ map mkTeamSkill teamSkills
+  );
 
   # Ensure statusline.sh is executable in the dotfiles source.
   home.activation.claude-statusline-executable = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
