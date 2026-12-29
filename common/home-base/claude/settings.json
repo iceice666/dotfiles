@@ -27,6 +27,7 @@
       "Bash(pnpm publish *)",
       "Bash(cargo publish *)",
       "Bash(sudo *)",
+      "Bash(run0 *)",
       "Bash(terraform apply *)",
       "Bash(terraform destroy *)",
       "Bash(kubectl apply *)",
