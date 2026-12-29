@@ -716,6 +716,7 @@ in
       };
       config.tatami = {
         default = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = "tatami";
         "org.freedesktop.impl.portal.ScreenCast" = "gnome";
         "org.freedesktop.impl.portal.Screenshot" = "gnome";
         "org.freedesktop.impl.portal.Settings" = "gnome";
@@ -723,6 +724,7 @@ in
       extraPortals = [
         pkgs.xdg-desktop-portal-gnome
         pkgs.xdg-desktop-portal-gtk
+        config.programs.tatami.package
       ];
     };
 
