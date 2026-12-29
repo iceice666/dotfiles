@@ -19,8 +19,7 @@ switch:
 [linux]
 switch:
     nix build {{ system_target }}
-    sudo nix-env --profile /nix/var/nix/profiles/system --set "$(readlink -f ./result)"
-    sudo ./result/bin/switch-to-configuration switch
+    {{ scripts }}/nixos-activate switch "$(readlink -f ./result)"
 
 # Apply the local host plus all remote host configurations
 [group('host')]
@@ -44,8 +43,7 @@ build:
 boot:
     test -e /etc/NIXOS || { echo "Boot activation requires NixOS." >&2; exit 1; }
     nix build {{ system_target }}
-    sudo nix-env --profile /nix/var/nix/profiles/system --set "$(readlink -f ./result)"
-    sudo ./result/bin/switch-to-configuration boot
+    {{ scripts }}/nixos-activate boot "$(readlink -f ./result)"
 
 # Build the UEFI Framework reinstall ISO (does not install or erase disks)
 [group('host')]

@@ -129,8 +129,8 @@ for backup requirements, usage, and secrets recovery. No installation runs at bo
 
 NixOS owns the Framework system, including login/session launch, D-Bus,
 PipeWire, NetworkManager, Bluetooth, polkit, greetd, and fingerprint
-authentication for greetd and sudo. Home Manager is wired into the NixOS system
-configuration for user-level programs, Niri, Tatami,
+authentication for greetd and polkit (`run0` replaces sudo). Home Manager is
+wired into the NixOS system configuration for user-level programs, Niri, Tatami,
 and dotfiles.
 
 Enroll fingerprints with:

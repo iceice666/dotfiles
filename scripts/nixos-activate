@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Register a built NixOS system as the current generation and activate it.
+#
+# run0 does not reuse an earlier authentication, so both steps share one call.
+set -euo pipefail
+
+action="$1"
+system="$2"
+
+exec run0 -- "$(command -v bash)" -euc '
+  "$1" --profile /nix/var/nix/profiles/system --set "$3"
+  exec "$3/bin/switch-to-configuration" "$2"
+' nixos-activate "$(command -v nix-env)" "$action" "$system"

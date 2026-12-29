@@ -11,7 +11,9 @@ max_attempts=5
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 
-sudo -v
+# On NixOS, sudo is a run0 shim that cannot cache credentials, so -v would only
+# add a second prompt.
+[[ "$(uname -s)" != Darwin ]] || sudo -v
 
 for ((attempt = 1; attempt <= max_attempts; attempt++)); do
   if sudo -H nix-collect-garbage -d 2>&1 | tee "$log"; then

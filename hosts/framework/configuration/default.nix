@@ -250,13 +250,16 @@ in
   security = {
     polkit.enable = true;
     rtkit.enable = true;
+    # run0 replaces sudo; run0-sudo-shim in systemPackages provides the `sudo` alias.
+    sudo.enable = false;
     pam.services = {
       greetd.fprintAuth = true;
       limes = {
         fprintAuth = true;
         unixAuth = true;
       };
-      sudo.fprintAuth = true;
+      # run0 authenticates through polkit.
+      polkit-1.fprintAuth = true;
     };
   };
 
@@ -286,6 +289,7 @@ in
       git
       fprintd
       networkmanagerapplet
+      run0-sudo-shim
     ]
     ++ [ unstablePkgs.just ];
 

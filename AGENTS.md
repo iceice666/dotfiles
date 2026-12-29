@@ -76,9 +76,14 @@ Do not run Quartus as root or flash a board as an automated validation step.
 
 Fingerprint authentication is configured in
 `hosts/framework/configuration/default.nix` through `services.fprintd.enable`
-and `security.pam.services.{greetd,sudo}.fprintAuth`. Keep `fprintd` in the
+and `security.pam.services.{greetd,polkit-1}.fprintAuth`. Keep `fprintd` in the
 Framework system packages so `fprintd-enroll` and related tools are available
 for enrollment and troubleshooting.
+
+Framework uses `run0` instead of sudo (`security.sudo.enable = false`).
+`run0-sudo-shim` provides a `sudo` command that calls `run0`. Every `run0` call
+authenticates again, so put related root steps in one call, as
+`scripts/nixos-activate` does. macOS and the Alpine hosts have no `run0`.
 
 Framework appearance scheduling is configured in `hosts/framework/home/gui.nix`
 with Home Manager's `services.darkman`. It uses coarse Taipei coordinates from

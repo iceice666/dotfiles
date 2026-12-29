@@ -19,9 +19,16 @@ kernel.org branch and remove it once nixpkgs catches up.
 ## Fingerprint authentication
 
 Configured in `configuration/default.nix` through `services.fprintd.enable` and
-`security.pam.services.{greetd,sudo}.fprintAuth`. Keep `fprintd` in the system
+`security.pam.services.{greetd,polkit-1}.fprintAuth`. Keep `fprintd` in the system
 packages so `fprintd-enroll` and related tools are available for enrollment and
 troubleshooting.
+
+## run0 instead of sudo
+
+`security.sudo.enable` is off. Use `run0`, which authenticates through polkit.
+`run0-sudo-shim` provides a `sudo` command that translates the common sudo options
+for `run0`; it does not support `sudoedit`, `-k`, or `/etc/sudoers` rules. Unlike
+sudo, each `run0` call authenticates again.
 
 ## Tatami
 
